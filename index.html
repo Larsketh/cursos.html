@@ -6,462 +6,693 @@
 <title>Cuadernos al Día - Quinto "B"</title>
 <style>
   :root {
-    --bg: #121212;
-    --card: #1e1e1e;
-    --card-hover: #262626;
-    --border: #2c2c2c;
-    --text: #e0e0e0;
-    --text-muted: #888888;
-    --green: #4caf50;
-    --green-bg: rgba(76, 175, 80, 0.15);
-    --blue: #2196f3;
-    --red: #f44336;
+    --bg-main: #121212;
+    --bg-card: #1e1e1e;
+    --bg-item: #272727;
+    --bg-item-hover: #303030;
+    --border-color: #333333;
+    --text-main: #e5e5e5;
+    --text-muted: #9a9a9a;
+    --accent-blue: #4a90e2;
+    --accent-green: #2ecc71;
+    --accent-red: #e74c3c;
   }
+
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
+
   body {
-    background-color: var(--bg);
-    color: var(--text);
+    background-color: var(--bg-main);
+    color: var(--text-main);
     min-height: 100vh;
-    padding: 20px 16px 80px;
+    padding: 20px 16px 60px;
   }
+
   .container {
     max-width: 1100px;
     margin: 0 auto;
   }
+
+  /* Header */
   header {
     text-align: center;
     margin-bottom: 24px;
   }
+
   header h1 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 4px;
+    font-size: 1.35rem;
+    font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+    margin-bottom: 4px;
   }
+
   header p {
     font-size: 0.85rem;
     color: var(--text-muted);
   }
-  /* Grid de días igual a la imagen */
+
+  /* Storage & Backup Bar */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+
+  .storage-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+  }
+
+  .storage-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-green);
+    display: inline-block;
+  }
+
+  .backup-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    background: var(--bg-item);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .btn:hover {
+    background: var(--bg-item-hover);
+    border-color: #4a4a4a;
+  }
+
+  .btn-primary {
+    background: #234b7a;
+    border-color: #356cad;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover {
+    background: #2c5d96;
+  }
+
+  .btn-success {
+    background: #1e5638;
+    border-color: #2c7a50;
+    color: #fff;
+  }
+
+  .btn-danger {
+    background: #5c2121;
+    border-color: #853030;
+    color: #ffd6d6;
+  }
+
+  /* Grid de Días */
   .days-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
     gap: 16px;
   }
+
   .day-card {
-    background-color: var(--card);
-    border: 1px solid var(--border);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     border-radius: 10px;
     padding: 16px;
   }
-  .day-header {
+
+  .day-title {
     font-size: 0.78rem;
     font-weight: 700;
-    color: var(--green);
-    text-transform: uppercase;
+    color: var(--text-muted);
     letter-spacing: 0.5px;
     margin-bottom: 12px;
     display: flex;
     align-items: center;
     gap: 6px;
+    text-transform: uppercase;
   }
+
   .course-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
+
   .course-item {
-    background-color: #252525;
-    border: 1px solid #333;
+    background: var(--bg-item);
+    border: 1px solid #323232;
     border-radius: 8px;
-    padding: 12px 14px;
+    padding: 10px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
+    transition: transform 0.1s, background 0.15s, border-color 0.15s;
   }
+
   .course-item:hover {
-    background-color: #2e2e2e;
-    border-color: #444;
+    background: var(--bg-item-hover);
+    border-color: #4d4d4d;
   }
+
+  .course-item.completed {
+    border-color: rgba(46, 204, 113, 0.4);
+  }
+
   .course-left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
-  .course-check {
+
+  .course-status-box {
     width: 18px;
     height: 18px;
-    accent-color: var(--green);
-    cursor: pointer;
+    border-radius: 4px;
+    border: 2px solid #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
   }
+
+  .course-item.completed .course-status-box {
+    background: var(--accent-green);
+    border-color: var(--accent-green);
+    color: #000;
+    font-weight: bold;
+  }
+
   .course-info h3 {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 600;
-    color: #fff;
+    color: #f0f0f0;
   }
+
   .course-info span {
     font-size: 0.75rem;
     color: var(--text-muted);
     display: block;
     margin-top: 2px;
   }
-  .course-item.done .course-info h3 {
-    text-decoration: line-through;
-    color: var(--text-muted);
-  }
-  .badge {
-    font-size: 0.72rem;
-    background: #333;
-    color: #ccc;
+
+  .course-badge {
+    background: #181818;
+    border: 1px solid #383838;
     padding: 3px 8px;
     border-radius: 12px;
-    font-weight: 600;
+    font-size: 0.75rem;
+    color: var(--text-muted);
     white-space: nowrap;
   }
-  .badge.complete {
-    background: var(--green-bg);
-    color: var(--green);
-    border: 1px solid rgba(76, 175, 80, 0.3);
-  }
-  .footer-actions {
-    text-align: center;
-    margin-top: 28px;
-  }
-  .btn-secondary {
-    background: #222;
-    color: #bbb;
-    border: 1px solid #383838;
-    padding: 8px 16px;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    cursor: pointer;
-  }
-  .btn-secondary:hover {
-    background: #2c2c2c;
-    color: #fff;
+
+  .course-item.completed .course-badge {
+    color: var(--accent-green);
+    border-color: rgba(46, 204, 113, 0.4);
   }
 
-  /* Vista interna del curso */
+  /* Vista Detalle de Curso */
   #course-view {
     display: none;
   }
-  .top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 12px 16px;
+
+  .course-header-bar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     border-radius: 10px;
+    padding: 16px;
     margin-bottom: 16px;
-    flex-wrap: wrap;
-    gap: 10px;
   }
-  .btn-back {
-    background: #2c2c2c;
-    color: #fff;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .course-title-box h2 {
-    font-size: 1.15rem;
-  }
-  .course-title-box p {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-  }
-  .camera-controls {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 18px;
-    flex-wrap: wrap;
-  }
-  .btn-camera {
-    flex: 1;
-    min-width: 180px;
-    background: var(--green);
-    color: #000;
-    border: none;
-    padding: 14px 18px;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
-  .btn-gallery {
-    background: #262626;
-    color: #fff;
-    border: 1px solid #3a3a3a;
-    padding: 14px 16px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .filter-bar {
+
+  .course-header-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
     margin-bottom: 14px;
-    font-size: 0.85rem;
+  }
+
+  .course-title-group h2 {
+    font-size: 1.25rem;
+    margin-bottom: 2px;
+  }
+
+  .course-title-group p {
+    font-size: 0.82rem;
     color: var(--text-muted);
   }
-  .filter-bar label {
+
+  .capture-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .btn-camera {
+    background: #2563eb;
+    border-color: #3b82f6;
+    color: white;
+    font-size: 0.92rem;
+    padding: 10px 16px;
+    font-weight: 600;
+  }
+
+  .btn-camera:hover {
+    background: #1d4ed8;
+  }
+
+  .filter-toggle {
+    margin-left: auto;
     display: flex;
     align-items: center;
     gap: 6px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
     cursor: pointer;
-    color: #ccc;
+    user-select: none;
   }
-  .photos-grid {
+
+  /* Cuadrícula de Páginas / Fotos */
+  .pages-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
     gap: 14px;
   }
-  .photo-card {
-    background: var(--card);
-    border: 1px solid var(--border);
+
+  .page-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     border-radius: 10px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     transition: opacity 0.2s, border-color 0.2s;
   }
-  .photo-card.checked {
-    opacity: 0.45;
-    border-color: var(--green);
+
+  .page-card.checked {
+    opacity: 0.52;
+    border-color: rgba(46, 204, 113, 0.5);
   }
-  .photo-card.hidden-done {
+
+  .page-card.hidden-checked {
     display: none;
   }
-  .photo-header {
-    padding: 8px 12px;
-    background: #252525;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.85rem;
-    font-weight: 700;
-  }
-  .photo-header span.cara-num {
-    color: var(--green);
-  }
-  .btn-del-photo {
-    background: none;
-    border: none;
-    color: #777;
-    cursor: pointer;
-    font-size: 0.9rem;
-    padding: 2px 6px;
-  }
-  .btn-del-photo:hover {
-    color: var(--red);
-  }
-  .photo-img-wrap {
+
+  .page-img-wrapper {
+    position: relative;
     width: 100%;
-    height: 240px;
+    height: 230px;
     background: #0d0d0d;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     cursor: zoom-in;
     overflow: hidden;
   }
-  .photo-img-wrap img {
+
+  .page-img-wrapper img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
   }
-  .photo-footer {
+
+  .page-number-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(0, 0, 0, 0.82);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .zoom-hint-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.72);
+    color: #ddd;
+    padding: 3px 7px;
+    border-radius: 5px;
+    font-size: 0.72rem;
+  }
+
+  .page-body {
     padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .page-note {
+    width: 100%;
+    background: #151515;
+    border: 1px solid #2e2e2e;
+    border-radius: 6px;
+    color: var(--text-main);
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+
+  .page-note:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+  }
+
+  .page-actions {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #1b1b1b;
-    border-top: 1px solid #2a2a2a;
+    gap: 6px;
   }
+
   .check-label {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
+    font-size: 0.84rem;
+    font-weight: 500;
     cursor: pointer;
-    font-size: 0.85rem;
-    font-weight: 600;
-    width: 100%;
-  }
-  .check-label input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--green);
-  }
-  .empty-state {
-    text-align: center;
-    padding: 40px 20px;
-    color: var(--text-muted);
-    background: var(--card);
-    border: 1px dashed #333;
-    border-radius: 10px;
-    grid-column: 1 / -1;
+    user-select: none;
+    flex: 1;
+    padding: 5px 6px;
+    border-radius: 6px;
+    background: #252525;
   }
 
-  /* Modal pantalla completa para ver foto */
+  .check-label input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent-green);
+    cursor: pointer;
+  }
+
+  .page-card.checked .check-label {
+    color: var(--accent-green);
+    text-decoration: line-through;
+  }
+
+  .btn-icon-del {
+    background: transparent;
+    border: 1px solid #383838;
+    color: #999;
+    padding: 5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+  }
+
+  .btn-icon-del:hover {
+    background: #5c2121;
+    color: #fff;
+    border-color: #853030;
+  }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 20px;
+    background: var(--bg-card);
+    border: 1px dashed #3a3a3a;
+    border-radius: 10px;
+    color: var(--text-muted);
+  }
+
+  /* Visor Modal con Zoom Interactivo */
   #zoom-modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.92);
-    z-index: 999;
+    background: rgba(0, 0, 0, 0.96);
+    z-index: 9999;
     flex-direction: column;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .zoom-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: #181818;
+    border-bottom: 1px solid #333;
+    z-index: 10;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .zoom-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .zoom-level-text {
+    font-size: 0.82rem;
+    min-width: 46px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+
+  .zoom-viewport {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    cursor: grab;
   }
-  #zoom-modal img {
-    max-width: 100%;
+
+  .zoom-viewport:active {
+    cursor: grabbing;
+  }
+
+  #zoom-image {
+    max-width: 95vw;
     max-height: 82vh;
-    border-radius: 8px;
-    object-fit: contain;
+    transform-origin: center center;
+    transition: transform 0.08s ease-out;
+    will-change: transform;
+    pointer-events: none;
   }
-  .modal-bar {
-    margin-top: 14px;
+
+  .zoom-footer-bar {
+    background: #181818;
+    border-top: 1px solid #333;
+    padding: 10px 16px;
     display: flex;
-    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    z-index: 10;
   }
-  .modal-btn {
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #272727;
+    color: #fff;
+    border: 1px solid #444;
     padding: 10px 18px;
     border-radius: 8px;
-    border: none;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    z-index: 10000;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  .toast.show {
+    opacity: 1;
   }
 </style>
 </head>
 <body>
 
 <div class="container">
-  <!-- VISTA PRINCIPAL (CURSOS) -->
+  <header>
+    <h1>📘 Cuadernos al Día</h1>
+    <p>Quinto "B" • IV Bimestre (10 al 18 de Diciembre 2026)</p>
+  </header>
+
+  <!-- Barra de Memoria y Respaldo -->
+  <div class="top-bar">
+    <div class="storage-info">
+      <span class="storage-dot" id="storage-dot"></span>
+      <span id="storage-status">Memoria activa: cargando...</span>
+    </div>
+    <div class="backup-actions">
+      <button class="btn" onclick="exportBackup()" title="Guardar copia de seguridad de todas tus fotos y avances">💾 Guardar Copia</button>
+      <button class="btn" onclick="document.getElementById('import-input').click()" title="Cargar copia de seguridad">📂 Cargar Copia</button>
+      <input type="file" id="import-input" accept=".json" style="display:none" onchange="importBackup(event)">
+    </div>
+  </div>
+
+  <!-- VISTA PRINCIPAL: CURSOS -->
   <div id="home-view">
-    <header>
-      <h1>📓 Cuadernos al Día</h1>
-      <p>Quinto "B" • Toca un curso para tomar fotos cara por cara y tacharlas</p>
-    </header>
-
     <div class="days-grid" id="days-container"></div>
-
-    <div class="footer-actions">
-      <button class="btn-secondary" onclick="resetAllChecks()">Desmarcar todos los cuadernos</button>
-    </div>
   </div>
 
-  <!-- VISTA DENTRO DE UN CURSO -->
+  <!-- VISTA DETALLE DE CURSO -->
   <div id="course-view">
-    <div class="top-bar">
-      <button class="btn-back" onclick="goHome()">← Volver a cursos</button>
-      <div class="course-title-box">
-        <h2 id="active-course-name">Curso</h2>
-        <p id="active-course-prof">Prof.</p>
+    <div class="course-header-bar">
+      <div class="course-header-top">
+        <div class="course-title-group">
+          <h2 id="active-course-name">Curso</h2>
+          <p id="active-course-prof">Profesor • Día</p>
+        </div>
+        <button class="btn" onclick="goHome()">⬅ Volver a Cursos</button>
       </div>
-      <div id="active-course-progress" class="badge">0 / 0 caras</div>
+
+      <div class="capture-controls">
+        <!-- Cámara directa en celular -->
+        <button class="btn btn-camera" onclick="document.getElementById('camera-input').click()">
+          📷 Tomar Foto (Cara <span id="next-face-num">1</span>)
+        </button>
+        <input type="file" id="camera-input" accept="image/*" capture="environment" style="display:none" onchange="handleNewPhotos(event)">
+
+        <!-- Subir varias desde galería/PC -->
+        <button class="btn" onclick="document.getElementById('gallery-input').click()">
+          🖼️ Subir desde Galería
+        </button>
+        <input type="file" id="gallery-input" accept="image/*" multiple style="display:none" onchange="handleNewPhotos(event)">
+
+        <label class="filter-toggle">
+          <input type="checkbox" id="hide-checked-toggle" onchange="renderCoursePages()">
+          Ocultar ya copiadas
+        </label>
+      </div>
     </div>
 
-    <div class="camera-controls">
-      <button class="btn-camera" onclick="triggerCamera()">📷 Tomar Foto (Siguiente Cara)</button>
-      <button class="btn-gallery" onclick="triggerGallery()">🖼️ Subir varias fotos</button>
-      <!-- Inputs ocultos -->
-      <input type="file" id="camera-input" accept="image/*" capture="environment" style="display:none" onchange="handleFiles(this.files)">
-      <input type="file" id="gallery-input" accept="image/*" multiple style="display:none" onchange="handleFiles(this.files)">
-    </div>
-
-    <div class="filter-bar">
-      <span id="status-text">Ordenadas según las fuiste tomando</span>
-      <label>
-        <input type="checkbox" id="hide-checked-toggle" onchange="renderPhotos()">
-        Ocultar caras ya copiadas
-      </label>
-    </div>
-
-    <div class="photos-grid" id="photos-container"></div>
+    <div class="pages-grid" id="pages-container"></div>
   </div>
 </div>
 
-<!-- MODAL ZOOM -->
-<div id="zoom-modal" onclick="closeModal(event)">
-  <img id="zoom-img" src="" alt="Vista ampliada">
-  <div class="modal-bar">
-    <button class="modal-btn" style="background:#4caf50;color:#000;" id="modal-toggle-btn" onclick="toggleCurrentModalPhoto()">✓ Marcar como copiada</button>
-    <button class="modal-btn" style="background:#333;color:#fff;" onclick="closeModalForce()">Cerrar</button>
+<!-- VISOR CON ZOOM -->
+<div id="zoom-modal">
+  <div class="zoom-toolbar">
+    <div class="zoom-title" id="zoom-modal-title">Cara 1</div>
+    <div class="zoom-controls">
+      <button class="btn" onclick="changeZoom(-0.3)">➖</button>
+      <span class="zoom-level-text" id="zoom-percent">100%</span>
+      <button class="btn" onclick="changeZoom(0.3)">➕</button>
+      <button class="btn" onclick="resetZoom()">1:1</button>
+      <button class="btn btn-danger" onclick="closeZoomModal()">✖ Cerrar</button>
+    </div>
+  </div>
+
+  <div class="zoom-viewport" id="zoom-viewport">
+    <img id="zoom-image" src="" alt="Vista ampliada">
+  </div>
+
+  <div class="zoom-footer-bar">
+    <button class="btn" id="prev-page-btn" onclick="navigateZoomPage(-1)">⬅ Anterior</button>
+    <label class="check-label" style="max-width: 220px; justify-content: center;">
+      <input type="checkbox" id="modal-check-box" onchange="toggleCurrentModalPageCheck()">
+      <span>Ya la tengo copiada</span>
+    </label>
+    <button class="btn" id="next-page-btn" onclick="navigateZoomPage(1)">Siguiente ➡</button>
   </div>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <script>
-// Estructura exacta de cursos según la imagen del usuario
+// Estructura exacta de cursos de tu horario
 const SCHEDULE = [
   {
     day: "JUEVES 10/12/2026",
     courses: [
-      { id: "lenguaje", name: "Lenguaje", prof: "Prof. Guido Paz" },
-      { id: "literatura", name: "Literatura", prof: "Prof. Raúl Anto" }
+      { id: "lenguaje", name: "Lenguaje", prof: "Prof. Dulia Paz" },
+      { id: "literatura", name: "Literatura", prof: "Prof. Paul Avila" }
     ]
   },
   {
     day: "VIERNES 11/12/2026",
     courses: [
-      { id: "trigonometria", name: "Trigonometría", prof: "Prof. Oscar Lévano" },
-      { id: "raz_matematico", name: "Raz. Matemático", prof: "Prof. Jaime Tipismana" },
-      { id: "musica", name: "Música", prof: "Prof. Verónica Suarez / Daniel Castelló" }
+      { id: "trigonometria", name: "Trigonometría", prof: "Prof. Omar Lezama" },
+      { id: "raz_matematico", name: "Raz. Matemático", prof: "Prof. Jaime Tipiana" },
+      { id: "musica", name: "Música", prof: "Prof. Vianka Suarez / Daniel Cestiño" }
     ]
   },
   {
     day: "LUNES 14/12/2026",
     courses: [
-      { id: "raz_verbal", name: "Raz. Verbal", prof: "Prof. Juan Salazar" },
-      { id: "fisica", name: "Física", prof: "Prof. Adolfo Serna" },
-      { id: "arte", name: "Arte", prof: "Prof. Roberto Cárdenas" },
-      { id: "economia", name: "Economía", prof: "Prof. Rebeca Sánchez" }
+      { id: "raz_verbal", name: "Raz. Verbal", prof: "Prof. Yvan Salazar" },
+      { id: "fisica", name: "Física", prof: "Prof. Adolfo Sierra" },
+      { id: "arte", name: "Arte", prof: "Prof. Roberto Cordova" },
+      { id: "economia", name: "Economía", prof: "Prof. Rebeca Sanchez" }
     ]
   },
   {
     day: "MARTES 15/12/2026",
     courses: [
       { id: "computacion", name: "Computación", prof: "Prof. Luis Medina" },
-      { id: "anatomia", name: "Anatomía", prof: "Prof. Tomás Pacheco" },
-      { id: "civica", name: "Cívica", prof: "Prof. Rebeca Sánchez" },
+      { id: "anatomia", name: "Anatomía", prof: "Prof. Tomas Pacheco" },
+      { id: "civica", name: "Cívica", prof: "Prof. Rebeca Sanchez" },
       { id: "algebra", name: "Álgebra", prof: "Prof. Diana Flores" }
     ]
   },
   {
     day: "MIÉRCOLES 16/12/2026",
     courses: [
-      { id: "aritmetica", name: "Aritmética", prof: "Prof. José Tipismana" },
-      { id: "plan_lector", name: "Plan Lector", prof: "Prof. Danny Barrientos" },
-      { id: "quimica", name: "Química", prof: "Prof. Adolfo Serna" }
+      { id: "aritmetica", name: "Aritmética", prof: "Prof. Jose Tipiana" },
+      { id: "plan_lector", name: "Plan Lector", prof: "Prof. Danny Barrenechea" },
+      { id: "quimica", name: "Química", prof: "Prof. Adolfo Chacón" }
     ]
   },
   {
     day: "JUEVES 17/12/2026",
     courses: [
-      { id: "geometria", name: "Geometría", prof: "Prof. Alejandro Castro" },
+      { id: "geometria", name: "Geometría", prof: "Prof. Alejandro Ratto" },
       { id: "educ_fisica", name: "Educ. Física", prof: "Prof. Wilson Pereyra" },
-      { id: "valores", name: "Valores", prof: "Prof. Juan Tipacti" }
+      { id: "valores", name: "Valores", prof: "Prof. Juan Siguas" }
     ]
   },
   {
@@ -473,55 +704,69 @@ const SCHEDULE = [
   }
 ];
 
-// IndexedDB para guardar cientos de fotos sin límite de 5MB
-let db;
+// Base de datos IndexedDB para memoria persistente de alta capacidad
+const DB_NAME = "CuadernosAlDiaDB_v1";
+const STORE_NAME = "paginas";
+let db = null;
 let currentCourse = null;
-let currentPhotos = [];
-let modalPhotoId = null;
+let currentCoursePages = [];
+let activeZoomIndex = 0;
 
 function initDB() {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open("CuadernosAlDiaDB", 1);
-    req.onupgradeneeded = (e) => {
+    const request = indexedDB.open(DB_NAME, 1);
+    request.onupgradeneeded = (e) => {
       const database = e.target.result;
-      if (!database.objectStoreNames.contains("photos")) {
-        const store = database.createObjectStore("photos", { keyPath: "id", autoIncrement: true });
+      if (!database.objectStoreNames.contains(STORE_NAME)) {
+        const store = database.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
         store.createIndex("courseId", "courseId", { unique: false });
       }
     };
-    req.onsuccess = (e) => {
+    request.onsuccess = (e) => {
       db = e.target.result;
+      requestPersistentStorage();
       resolve(db);
     };
-    req.onerror = (e) => reject(e);
+    request.onerror = (e) => reject(e.target.error);
   });
 }
 
-function getCourseManualDone() {
-  return JSON.parse(localStorage.getItem("manualDoneCourses") || "{}");
+// Solicita al navegador que nunca borre la memoria automáticamente
+async function requestPersistentStorage() {
+  if (navigator.storage && navigator.storage.persist) {
+    await navigator.storage.persist();
+  }
+  updateStorageStatus();
 }
 
-function setCourseManualDone(courseId, val) {
-  const data = getCourseManualDone();
-  data[courseId] = val;
-  localStorage.setItem("manualDoneCourses", JSON.stringify(data));
+async function updateStorageStatus() {
+  const all = await getAllPagesFromDB();
+  const checkedCount = all.filter(p => p.checked).length;
+  let quotaText = "";
+  if (navigator.storage && navigator.storage.estimate) {
+    const est = await navigator.storage.estimate();
+    const usedMB = ((est.usage || 0) / (1024 * 1024)).toFixed(1);
+    quotaText = ` (${usedMB} MB guardados)`;
+  }
+  document.getElementById("storage-status").textContent =
+    `Memoria guardada: ${checkedCount}/${all.length} caras listas${quotaText}`;
 }
 
-function getAllPhotos() {
+function getAllPagesFromDB() {
   return new Promise((resolve) => {
-    const tx = db.transaction("photos", "readonly");
-    const store = tx.objectStore("photos");
+    const tx = db.transaction(STORE_NAME, "readonly");
+    const store = tx.objectStore(STORE_NAME);
     const req = store.getAll();
     req.onsuccess = () => resolve(req.result || []);
   });
 }
 
-function getPhotosByCourse(courseId) {
+function getPagesByCourse(courseId) {
   return new Promise((resolve) => {
-    const tx = db.transaction("photos", "readonly");
-    const store = tx.objectStore("photos");
-    const index = store.index("courseId");
-    const req = index.getAll(courseId);
+    const tx = db.transaction(STORE_NAME, "readonly");
+    const store = tx.objectStore(STORE_NAME);
+    const idx = store.index("courseId");
+    const req = idx.getAll(courseId);
     req.onsuccess = () => {
       const list = req.result || [];
       list.sort((a, b) => a.order - b.order);
@@ -530,284 +775,115 @@ function getPhotosByCourse(courseId) {
   });
 }
 
-function addPhotoToDB(photoObj) {
+function savePageToDB(pageObj) {
   return new Promise((resolve) => {
-    const tx = db.transaction("photos", "readwrite");
-    const store = tx.objectStore("photos");
-    const req = store.add(photoObj);
+    const tx = db.transaction(STORE_NAME, "readwrite");
+    const store = tx.objectStore(STORE_NAME);
+    const req = store.put(pageObj);
     req.onsuccess = () => resolve(req.result);
   });
 }
 
-function updatePhotoInDB(photoObj) {
+function deletePageFromDB(id) {
   return new Promise((resolve) => {
-    const tx = db.transaction("photos", "readwrite");
-    const store = tx.objectStore("photos");
-    const req = store.put(photoObj);
-    req.onsuccess = () => resolve();
-  });
-}
-
-function deletePhotoFromDB(id) {
-  return new Promise((resolve) => {
-    const tx = db.transaction("photos", "readwrite");
-    const store = tx.objectStore("photos");
+    const tx = db.transaction(STORE_NAME, "readwrite");
+    const store = tx.objectStore(STORE_NAME);
     const req = store.delete(id);
     req.onsuccess = () => resolve();
   });
 }
 
-// Comprimir imagen ligeramente para que sea ultra rápida y ocupe poco espacio manteniendo lectura nítida
+// Comprime ligeramente la imagen manteniendo alta nitidez para apuntes
 function compressImage(file) {
   return new Promise((resolve) => {
     const reader = new FileReader();
-    reader.onload = (e) => {
+    reader.onload = (event) => {
       const img = new Image();
       img.onload = () => {
-        const canvas = document.createElement("canvas");
-        const MAX_W = 1400;
-        let w = img.width;
-        let h = img.height;
-        if (w > MAX_W) {
-          h = Math.round((h * MAX_W) / w);
-          w = MAX_W;
+        const MAX_DIM = 1800; // Alta resolución para hacer zoom y leer letras pequeñas
+        let width = img.width;
+        let height = img.height;
+        if (width > MAX_DIM || height > MAX_DIM) {
+          if (width > height) {
+            height = Math.round((height * MAX_DIM) / width);
+            width = MAX_DIM;
+          } else {
+            width = Math.round((width * MAX_DIM) / height);
+            height = MAX_DIM;
+          }
         }
-        canvas.width = w;
-        canvas.height = h;
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
         const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL("image/jpeg", 0.78));
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", 0.85));
       };
-      img.src = e.target.result;
+      img.src = event.target.result;
     };
     reader.readAsDataURL(file);
   });
 }
 
+// Render pantalla principal
 async function renderHome() {
-  const allPhotos = await getAllPhotos();
-  const manualDone = getCourseManualDone();
+  const allPages = await getAllPagesFromDB();
   const container = document.getElementById("days-container");
   container.innerHTML = "";
 
-  SCHEDULE.forEach(block => {
-    const card = document.createElement("div");
-    card.className = "day-card";
+  SCHEDULE.forEach(group => {
+    const dayCard = document.createElement("div");
+    dayCard.className = "day-card";
 
-    let coursesHTML = "";
-    block.courses.forEach(c => {
-      const cPhotos = allPhotos.filter(p => p.courseId === c.id);
-      const total = cPhotos.length;
-      const doneCount = cPhotos.filter(p => p.checked).length;
-      const isComplete = (total > 0 && total === doneCount) || !!manualDone[c.id];
+    const dayTitle = document.createElement("div");
+    dayTitle.className = "day-title";
+    dayTitle.innerHTML = `📅 ${group.day}`;
+    dayCard.appendChild(dayTitle);
 
-      let badgeText = total === 0 ? "0 fotos" : `${doneCount}/${total} caras`;
-      if (isComplete && total === 0) badgeText = "Al día";
+    const list = document.createElement("div");
+    list.className = "course-list";
 
-      coursesHTML += `
-        <div class="course-item ${isComplete ? 'done' : ''}" onclick="openCourse('${c.id}', '${c.name}', '${c.prof}')">
-          <div class="course-left">
-            <input type="checkbox" class="course-check" ${isComplete ? 'checked' : ''}
-              onclick="event.stopPropagation(); toggleCourseManual('${c.id}', this.checked)">
-            <div class="course-info">
-              <h3>${c.name}</h3>
-              <span>${c.prof}</span>
-            </div>
+    group.courses.forEach(course => {
+      const cPages = allPages.filter(p => p.courseId === course.id);
+      const total = cPages.length;
+      const done = cPages.filter(p => p.checked).length;
+      const isComplete = total > 0 && done === total;
+
+      const item = document.createElement("div");
+      item.className = `course-item ${isComplete ? "completed" : ""}`;
+      item.onclick = () => openCourse(course, group.day);
+
+      item.innerHTML = `
+        <div class="course-left">
+          <div class="course-status-box">${isComplete ? "✓" : ""}</div>
+          <div class="course-info">
+            <h3>${course.name}</h3>
+            <span>${course.prof}</span>
           </div>
-          <span class="badge ${isComplete ? 'complete' : ''}">${badgeText}</span>
         </div>
+        <div class="course-badge">${total === 0 ? "Sin fotos" : `${done}/${total} caras`}</div>
       `;
+      list.appendChild(item);
     });
 
-    card.innerHTML = `
-      <div class="day-header">📅 ${block.day}</div>
-      <div class="course-list">${coursesHTML}</div>
-    `;
-    container.appendChild(card);
+    dayCard.appendChild(list);
+    container.appendChild(dayCard);
   });
+
+  updateStorageStatus();
 }
 
-function toggleCourseManual(courseId, checked) {
-  setCourseManualDone(courseId, checked);
-  renderHome();
-}
-
-function resetAllChecks() {
-  if (!confirm("¿Desmarcar todos los cursos y caras como pendientes?")) return;
-  localStorage.removeItem("manualDoneCourses");
-  const tx = db.transaction("photos", "readwrite");
-  const store = tx.objectStore("photos");
-  const req = store.getAll();
-  req.onsuccess = () => {
-    const all = req.result || [];
-    all.forEach(p => {
-      p.checked = false;
-      store.put(p);
-    });
-    tx.oncomplete = () => renderHome();
-  };
-}
-
-async function openCourse(id, name, prof) {
-  currentCourse = { id, name, prof };
+async function openCourse(course, dayStr) {
+  currentCourse = { ...course, day: dayStr };
   document.getElementById("home-view").style.display = "none";
   document.getElementById("course-view").style.display = "block";
-  document.getElementById("active-course-name").textContent = name;
-  document.getElementById("active-course-prof").textContent = prof;
-  await loadAndRenderCoursePhotos();
+  document.getElementById("active-course-name").textContent = course.name;
+  document.getElementById("active-course-prof").textContent = `${course.prof} • ${dayStr}`;
+  await renderCoursePages();
+  window.scrollTo(0, 0);
 }
 
 function goHome() {
   currentCourse = null;
   document.getElementById("course-view").style.display = "none";
-  document.getElementById("home-view").style.display = "block";
-  renderHome();
-}
-
-function triggerCamera() {
-  const input = document.getElementById("camera-input");
-  input.value = "";
-  input.click();
-}
-
-function triggerGallery() {
-  const input = document.getElementById("gallery-input");
-  input.value = "";
-  input.click();
-}
-
-async function handleFiles(files) {
-  if (!files || files.length === 0 || !currentCourse) return;
-  const fileArray = Array.from(files);
-  // Ordenar por fecha de modificación si se suben varias juntas
-  fileArray.sort((a, b) => a.lastModified - b.lastModified);
-
-  let maxOrder = currentPhotos.length > 0 ? Math.max(...currentPhotos.map(p => p.order)) : 0;
-
-  for (const file of fileArray) {
-    maxOrder += 1;
-    const dataUrl = await compressImage(file);
-    await addPhotoToDB({
-      courseId: currentCourse.id,
-      order: maxOrder,
-      dataUrl: dataUrl,
-      checked: false,
-      createdAt: Date.now()
-    });
-  }
-  await loadAndRenderCoursePhotos();
-}
-
-async function loadAndRenderCoursePhotos() {
-  currentPhotos = await getPhotosByCourse(currentCourse.id);
-  // Reasignar numeración visual correlativa 1..N
-  renderPhotos();
-}
-
-function renderPhotos() {
-  const container = document.getElementById("photos-container");
-  const hideChecked = document.getElementById("hide-checked-toggle").checked;
-  const total = currentPhotos.length;
-  const doneCount = currentPhotos.filter(p => p.checked).length;
-
-  const badge = document.getElementById("active-course-progress");
-  badge.textContent = `${doneCount} / ${total} caras`;
-  badge.className = (total > 0 && total === doneCount) ? "badge complete" : "badge";
-
-  if (total === 0) {
-    container.innerHTML = `
-      <div class="empty-state">
-        <p style="font-size:1.1rem;margin-bottom:6px;">No hay fotos en ${currentCourse.name}</p>
-        <p style="font-size:0.85rem;">Toca <strong>"📷 Tomar Foto"</strong> para empezar con la Cara 1.</p>
-      </div>
-    `;
-    return;
-  }
-
-  container.innerHTML = "";
-  currentPhotos.forEach((photo, idx) => {
-    const caraNum = idx + 1;
-    const card = document.createElement("div");
-    card.className = `photo-card ${photo.checked ? 'checked' : ''} ${(photo.checked && hideChecked) ? 'hidden-done' : ''}`;
-
-    card.innerHTML = `
-      <div class="photo-header">
-        <span class="cara-num">Cara ${caraNum}</span>
-        <button class="btn-del-photo" title="Eliminar foto" onclick="deletePhoto(${photo.id})">✕</button>
-      </div>
-      <div class="photo-img-wrap" onclick="openZoom(${photo.id})">
-        <img src="${photo.dataUrl}" alt="Cara ${caraNum}" loading="lazy">
-      </div>
-      <div class="photo-footer">
-        <label class="check-label">
-          <input type="checkbox" ${photo.checked ? 'checked' : ''} onchange="togglePhotoCheck(${photo.id}, this.checked)">
-          <span>${photo.checked ? 'Ya la tengo ✓' : 'Marcar como copiada'}</span>
-        </label>
-      </div>
-    `;
-    container.appendChild(card);
-  });
-}
-
-async function togglePhotoCheck(id, isChecked) {
-  const photo = currentPhotos.find(p => p.id === id);
-  if (!photo) return;
-  photo.checked = isChecked;
-  await updatePhotoInDB(photo);
-  renderPhotos();
-}
-
-async function deletePhoto(id) {
-  if (!confirm("¿Eliminar esta foto del cuaderno?")) return;
-  await deletePhotoFromDB(id);
-  await loadAndRenderCoursePhotos();
-}
-
-function openZoom(id) {
-  const photo = currentPhotos.find(p => p.id === id);
-  if (!photo) return;
-  modalPhotoId = id;
-  document.getElementById("zoom-img").src = photo.dataUrl;
-  updateModalBtn(photo.checked);
-  document.getElementById("zoom-modal").style.display = "flex";
-}
-
-function updateModalBtn(checked) {
-  const btn = document.getElementById("modal-toggle-btn");
-  if (checked) {
-    btn.textContent = "↩ Desmarcar cara";
-    btn.style.background = "#444";
-    btn.style.color = "#fff";
-  } else {
-    btn.textContent = "✓ Marcar como copiada";
-    btn.style.background = "#4caf50";
-    btn.style.color = "#000";
-  }
-}
-
-async function toggleCurrentModalPhoto() {
-  if (modalPhotoId === null) return;
-  const photo = currentPhotos.find(p => p.id === modalPhotoId);
-  if (!photo) return;
-  photo.checked = !photo.checked;
-  await updatePhotoInDB(photo);
-  updateModalBtn(photo.checked);
-  renderPhotos();
-}
-
-function closeModal(e) {
-  if (e.target.id === "zoom-modal") closeModalForce();
-}
-
-function closeModalForce() {
-  document.getElementById("zoom-modal").style.display = "none";
-  modalPhotoId = null;
-}
-
-window.addEventListener("DOMContentLoaded", async () => {
-  await initDB();
-  await renderHome();
-});
-</script>
-</body>
-</html>
+  document.getElementById("home-view").style.display = "
