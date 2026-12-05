@@ -1,889 +1,1038 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Cuadernos al Día - Quinto "B"</title>
-<style>
-  :root {
-    --bg-main: #121212;
-    --bg-card: #1e1e1e;
-    --bg-item: #272727;
-    --bg-item-hover: #303030;
-    --border-color: #333333;
-    --text-main: #e5e5e5;
-    --text-muted: #9a9a9a;
-    --accent-blue: #4a90e2;
-    --accent-green: #2ecc71;
-    --accent-red: #e74c3c;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-
-  body {
-    background-color: var(--bg-main);
-    color: var(--text-main);
-    min-height: 100vh;
-    padding: 20px 16px 60px;
-  }
-
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  /* Header */
-  header {
-    text-align: center;
-    margin-bottom: 24px;
-  }
-
-  header h1 {
-    font-size: 1.35rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 4px;
-  }
-
-  header p {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-  }
-
-  /* Storage & Backup Bar */
-  .top-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 10px 14px;
-    margin-bottom: 20px;
-    gap: 10px;
-    font-size: 0.8rem;
-  }
-
-  .storage-info {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--text-muted);
-  }
-
-  .storage-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--accent-green);
-    display: inline-block;
-  }
-
-  .backup-actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    background: var(--bg-item);
-    color: var(--text-main);
-    border: 1px solid var(--border-color);
-    padding: 7px 12px;
-    border-radius: 6px;
-    font-size: 0.82rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: background 0.15s, border-color 0.15s;
-  }
-
-  .btn:hover {
-    background: var(--bg-item-hover);
-    border-color: #4a4a4a;
-  }
-
-  .btn-primary {
-    background: #234b7a;
-    border-color: #356cad;
-    color: #fff;
-    font-weight: 500;
-  }
-
-  .btn-primary:hover {
-    background: #2c5d96;
-  }
-
-  .btn-success {
-    background: #1e5638;
-    border-color: #2c7a50;
-    color: #fff;
-  }
-
-  .btn-danger {
-    background: #5c2121;
-    border-color: #853030;
-    color: #ffd6d6;
-  }
-
-  /* Grid de Días */
-  .days-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-    gap: 16px;
-  }
-
-  .day-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 16px;
-  }
-
-  .day-title {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--text-muted);
-    letter-spacing: 0.5px;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    text-transform: uppercase;
-  }
-
-  .course-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .course-item {
-    background: var(--bg-item);
-    border: 1px solid #323232;
-    border-radius: 8px;
-    padding: 10px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    transition: transform 0.1s, background 0.15s, border-color 0.15s;
-  }
-
-  .course-item:hover {
-    background: var(--bg-item-hover);
-    border-color: #4d4d4d;
-  }
-
-  .course-item.completed {
-    border-color: rgba(46, 204, 113, 0.4);
-  }
-
-  .course-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .course-status-box {
-    width: 18px;
-    height: 18px;
-    border-radius: 4px;
-    border: 2px solid #555;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    flex-shrink: 0;
-  }
-
-  .course-item.completed .course-status-box {
-    background: var(--accent-green);
-    border-color: var(--accent-green);
-    color: #000;
-    font-weight: bold;
-  }
-
-  .course-info h3 {
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: #f0f0f0;
-  }
-
-  .course-info span {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    display: block;
-    margin-top: 2px;
-  }
-
-  .course-badge {
-    background: #181818;
-    border: 1px solid #383838;
-    padding: 3px 8px;
-    border-radius: 12px;
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    white-space: nowrap;
-  }
-
-  .course-item.completed .course-badge {
-    color: var(--accent-green);
-    border-color: rgba(46, 204, 113, 0.4);
-  }
-
-  /* Vista Detalle de Curso */
-  #course-view {
-    display: none;
-  }
-
-  .course-header-bar {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 16px;
-  }
-
-  .course-header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-
-  .course-title-group h2 {
-    font-size: 1.25rem;
-    margin-bottom: 2px;
-  }
-
-  .course-title-group p {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
-
-  .capture-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    padding-top: 12px;
-    border-top: 1px solid var(--border-color);
-  }
-
-  .btn-camera {
-    background: #2563eb;
-    border-color: #3b82f6;
-    color: white;
-    font-size: 0.92rem;
-    padding: 10px 16px;
-    font-weight: 600;
-  }
-
-  .btn-camera:hover {
-    background: #1d4ed8;
-  }
-
-  .filter-toggle {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.84rem;
-    color: var(--text-muted);
-    cursor: pointer;
-    user-select: none;
-  }
-
-  /* Cuadrícula de Páginas / Fotos */
-  .pages-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 14px;
-  }
-
-  .page-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: opacity 0.2s, border-color 0.2s;
-  }
-
-  .page-card.checked {
-    opacity: 0.52;
-    border-color: rgba(46, 204, 113, 0.5);
-  }
-
-  .page-card.hidden-checked {
-    display: none;
-  }
-
-  .page-img-wrapper {
-    position: relative;
-    width: 100%;
-    height: 230px;
-    background: #0d0d0d;
-    cursor: zoom-in;
-    overflow: hidden;
-  }
-
-  .page-img-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .page-number-badge {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    background: rgba(0, 0, 0, 0.82);
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    border: 1px solid rgba(255,255,255,0.15);
-  }
-
-  .zoom-hint-badge {
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    background: rgba(0, 0, 0, 0.72);
-    color: #ddd;
-    padding: 3px 7px;
-    border-radius: 5px;
-    font-size: 0.72rem;
-  }
-
-  .page-body {
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .page-note {
-    width: 100%;
-    background: #151515;
-    border: 1px solid #2e2e2e;
-    border-radius: 6px;
-    color: var(--text-main);
-    padding: 6px 8px;
-    font-size: 0.8rem;
-  }
-
-  .page-note:focus {
-    outline: none;
-    border-color: var(--accent-blue);
-  }
-
-  .page-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-  }
-
-  .check-label {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 0.84rem;
-    font-weight: 500;
-    cursor: pointer;
-    user-select: none;
-    flex: 1;
-    padding: 5px 6px;
-    border-radius: 6px;
-    background: #252525;
-  }
-
-  .check-label input {
-    width: 17px;
-    height: 17px;
-    accent-color: var(--accent-green);
-    cursor: pointer;
-  }
-
-  .page-card.checked .check-label {
-    color: var(--accent-green);
-    text-decoration: line-through;
-  }
-
-  .btn-icon-del {
-    background: transparent;
-    border: 1px solid #383838;
-    color: #999;
-    padding: 5px 8px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.8rem;
-  }
-
-  .btn-icon-del:hover {
-    background: #5c2121;
-    color: #fff;
-    border-color: #853030;
-  }
-
-  .empty-state {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 45px 20px;
-    background: var(--bg-card);
-    border: 1px dashed #3a3a3a;
-    border-radius: 10px;
-    color: var(--text-muted);
-  }
-
-  /* Visor Modal con Zoom Interactivo */
-  #zoom-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.96);
-    z-index: 9999;
-    flex-direction: column;
-    user-select: none;
-    touch-action: none;
-  }
-
-  .zoom-toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 16px;
-    background: #181818;
-    border-bottom: 1px solid #333;
-    z-index: 10;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .zoom-title {
-    font-weight: 600;
-    font-size: 0.95rem;
-  }
-
-  .zoom-controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .zoom-level-text {
-    font-size: 0.82rem;
-    min-width: 46px;
-    text-align: center;
-    color: var(--text-muted);
-  }
-
-  .zoom-viewport {
-    flex: 1;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: grab;
-  }
-
-  .zoom-viewport:active {
-    cursor: grabbing;
-  }
-
-  #zoom-image {
-    max-width: 95vw;
-    max-height: 82vh;
-    transform-origin: center center;
-    transition: transform 0.08s ease-out;
-    will-change: transform;
-    pointer-events: none;
-  }
-
-  .zoom-footer-bar {
-    background: #181818;
-    border-top: 1px solid #333;
-    padding: 10px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    z-index: 10;
-  }
-
-  .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #272727;
-    color: #fff;
-    border: 1px solid #444;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    z-index: 10000;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s;
-  }
-
-  .toast.show {
-    opacity: 1;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cuadernos al Día - Quinto "B" (Nube)</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131822;
+      --surface-hover: #1a2130;
+      --card: #161c28;
+      --border: #252e42;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 50px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-title h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .badge-cloud {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-weight: 600;
+    }
+
+    .badge-cloud.syncing {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-cloud.error {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .day-group {
+      margin-bottom: 26px;
+    }
+
+    .day-header {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+      padding-left: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .course-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .course-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .course-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .course-prof {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .course-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      white-space: nowrap;
+    }
+
+    .course-count.done {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #0f131c;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill.done {
+      background: var(--success);
+    }
+
+    /* Vista detalle de curso */
+    .hidden {
+      display: none !important;
+    }
+
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: #222b3d;
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .toggle-hide {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .page-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+
+    .page-card.checked {
+      border-color: rgba(16, 185, 129, 0.5);
+      opacity: 0.65;
+    }
+
+    .page-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #080a0f;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .page-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .page-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(11, 14, 20, 0.85);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .page-checked-overlay {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--success);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .page-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .note-input {
+      width: 100%;
+      background: #0f131c;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: var(--text);
+      font-size: 0.84rem;
+    }
+
+    .note-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--text-muted);
+    }
+
+    /* Modal Visor con Zoom */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.96);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(19, 24, 34, 0.9);
+      border-bottom: 1px solid var(--border);
+      z-index: 210;
+    }
+
+    .lightbox-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lightbox-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .lightbox-stage:active {
+      cursor: grabbing;
+    }
+
+    .lightbox-stage img {
+      max-width: 95%;
+      max-height: 82vh;
+      object-fit: contain;
+      transform-origin: center center;
+      transition: transform 0.08s ease-out;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .lightbox-bottom {
+      padding: 12px 16px;
+      background: rgba(19, 24, 34, 0.9);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 210;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 300;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+  </style>
 </head>
 <body>
 
-<div class="container">
   <header>
-    <h1>📘 Cuadernos al Día</h1>
-    <p>Quinto "B" • IV Bimestre (10 al 18 de Diciembre 2026)</p>
+    <div class="header-title">
+      <h1>📓 Cuadernos Quinto "B"</h1>
+      <span id="cloudStatus" class="badge-cloud syncing">
+        <span class="dot"></span>
+        <span id="cloudStatusText">Conectando...</span>
+      </span>
+    </div>
+    <div class="stats-bar">
+      <span id="globalStats">0 / 0 caras listas</span>
+    </div>
   </header>
 
-  <!-- Barra de Memoria y Respaldo -->
-  <div class="top-bar">
-    <div class="storage-info">
-      <span class="storage-dot" id="storage-dot"></span>
-      <span id="storage-status">Memoria activa: cargando...</span>
-    </div>
-    <div class="backup-actions">
-      <button class="btn" onclick="exportBackup()" title="Guardar copia de seguridad de todas tus fotos y avances">💾 Guardar Copia</button>
-      <button class="btn" onclick="document.getElementById('import-input').click()" title="Cargar copia de seguridad">📂 Cargar Copia</button>
-      <input type="file" id="import-input" accept=".json" style="display:none" onchange="importBackup(event)">
-    </div>
-  </div>
+  <main class="container">
+    <!-- VISTA PRINCIPAL: LISTA DE CURSOS -->
+    <section id="homeView"></section>
 
-  <!-- VISTA PRINCIPAL: CURSOS -->
-  <div id="home-view">
-    <div class="days-grid" id="days-container"></div>
-  </div>
-
-  <!-- VISTA DETALLE DE CURSO -->
-  <div id="course-view">
-    <div class="course-header-bar">
-      <div class="course-header-top">
-        <div class="course-title-group">
-          <h2 id="active-course-name">Curso</h2>
-          <p id="active-course-prof">Profesor • Día</p>
+    <!-- VISTA DETALLE: FOTOS DEL CURSO -->
+    <section id="courseView" class="hidden">
+      <div class="detail-header">
+        <div>
+          <button class="btn btn-secondary" onclick="goHome()">← Volver a cursos</button>
         </div>
-        <button class="btn" onclick="goHome()">⬅ Volver a Cursos</button>
+        <div style="text-align: right;">
+          <h2 id="detailCourseName" style="font-size: 1.2rem;">Curso</h2>
+          <p id="detailCourseProf" style="font-size: 0.82rem; color: var(--text-muted);">Profesor</p>
+        </div>
       </div>
 
-      <div class="capture-controls">
-        <!-- Cámara directa en celular -->
-        <button class="btn btn-camera" onclick="document.getElementById('camera-input').click()">
-          📷 Tomar Foto (Cara <span id="next-face-num">1</span>)
-        </button>
-        <input type="file" id="camera-input" accept="image/*" capture="environment" style="display:none" onchange="handleNewPhotos(event)">
+      <div class="actions-row">
+        <label class="btn btn-primary" for="cameraInput">
+          📷 Tomar Foto (Siguiente Cara)
+        </label>
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleFiles(this.files)" />
 
-        <!-- Subir varias desde galería/PC -->
-        <button class="btn" onclick="document.getElementById('gallery-input').click()">
+        <label class="btn btn-secondary" for="galleryInput">
           🖼️ Subir desde Galería
-        </button>
-        <input type="file" id="gallery-input" accept="image/*" multiple style="display:none" onchange="handleNewPhotos(event)">
+        </label>
+        <input type="file" id="galleryInput" accept="image/*" multiple class="hidden" onchange="handleFiles(this.files)" />
 
-        <label class="filter-toggle">
-          <input type="checkbox" id="hide-checked-toggle" onchange="renderCoursePages()">
-          Ocultar ya copiadas
+        <label class="toggle-hide">
+          <input type="checkbox" id="hideCheckedToggle" onchange="renderCoursePages()" />
+          Ocultar caras ya copiadas
         </label>
       </div>
+
+      <div id="pagesContainer"></div>
+    </section>
+  </main>
+
+  <!-- VISOR FULLSCREEN CON ZOOM -->
+  <div id="lightbox" class="lightbox hidden">
+    <div class="lightbox-top">
+      <div class="lightbox-title" id="lbTitle">Cara 1</div>
+      <div class="lightbox-controls">
+        <button class="btn btn-secondary" style="padding:6px 10px;" onclick="adjustZoom(-0.5)">−</button>
+        <span id="zoomLabel" style="font-size:0.82rem; min-width:44px; text-align:center;">100%</span>
+        <button class="btn btn-secondary" style="padding:6px 10px;" onclick="adjustZoom(0.5)">+</button>
+        <button class="btn btn-secondary" style="padding:6px 10px;" onclick="resetZoom()">1:1</button>
+        <button class="btn btn-danger" onclick="closeLightbox()">✕ Cerrar</button>
+      </div>
     </div>
 
-    <div class="pages-grid" id="pages-container"></div>
-  </div>
-</div>
+    <div class="lightbox-stage" id="lbStage">
+      <img id="lbImg" src="" alt="Vista previa" />
+    </div>
 
-<!-- VISOR CON ZOOM -->
-<div id="zoom-modal">
-  <div class="zoom-toolbar">
-    <div class="zoom-title" id="zoom-modal-title">Cara 1</div>
-    <div class="zoom-controls">
-      <button class="btn" onclick="changeZoom(-0.3)">➖</button>
-      <span class="zoom-level-text" id="zoom-percent">100%</span>
-      <button class="btn" onclick="changeZoom(0.3)">➕</button>
-      <button class="btn" onclick="resetZoom()">1:1</button>
-      <button class="btn btn-danger" onclick="closeZoomModal()">✖ Cerrar</button>
+    <div class="lightbox-bottom">
+      <button class="btn btn-secondary" id="lbPrev" onclick="navLightbox(-1)">← Anterior</button>
+      <label class="check-label" style="background:#1e293b; padding:8px 14px; border-radius:10px;">
+        <input type="checkbox" id="lbCheck" onchange="toggleLightboxCheck(this.checked)" />
+        <span>Ya la copié</span>
+      </label>
+      <button class="btn btn-secondary" id="lbNext" onclick="navLightbox(1)">Siguiente →</button>
     </div>
   </div>
 
-  <div class="zoom-viewport" id="zoom-viewport">
-    <img id="zoom-image" src="" alt="Vista ampliada">
-  </div>
+  <div id="toast" class="toast hidden"></div>
 
-  <div class="zoom-footer-bar">
-    <button class="btn" id="prev-page-btn" onclick="navigateZoomPage(-1)">⬅ Anterior</button>
-    <label class="check-label" style="max-width: 220px; justify-content: center;">
-      <input type="checkbox" id="modal-check-box" onchange="toggleCurrentModalPageCheck()">
-      <span>Ya la tengo copiada</span>
-    </label>
-    <button class="btn" id="next-page-btn" onclick="navigateZoomPage(1)">Siguiente ➡</button>
-  </div>
-</div>
+  <!-- Firebase SDKs (Solo Firestore, 100% Gratis sin tarjeta) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-<div class="toast" id="toast"></div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDMRjN-4LKgH0lrHVnh1zRP4qpbw_rK6k",
+      authDomain: "cuadernos-quinto.firebaseapp.com",
+      projectId: "cuadernos-quinto",
+      storageBucket: "cuadernos-quinto.firebasestorage.app",
+      messagingSenderId: "180659193303",
+      appId: "1:180659193303:web:2c646ed52f77d41429bf4e"
+    };
 
-<script>
-// Estructura exacta de cursos de tu horario
-const SCHEDULE = [
-  {
-    day: "JUEVES 10/12/2026",
-    courses: [
-      { id: "lenguaje", name: "Lenguaje", prof: "Prof. Dulia Paz" },
-      { id: "literatura", name: "Literatura", prof: "Prof. Paul Avila" }
-    ]
-  },
-  {
-    day: "VIERNES 11/12/2026",
-    courses: [
-      { id: "trigonometria", name: "Trigonometría", prof: "Prof. Omar Lezama" },
-      { id: "raz_matematico", name: "Raz. Matemático", prof: "Prof. Jaime Tipiana" },
-      { id: "musica", name: "Música", prof: "Prof. Vianka Suarez / Daniel Cestiño" }
-    ]
-  },
-  {
-    day: "LUNES 14/12/2026",
-    courses: [
-      { id: "raz_verbal", name: "Raz. Verbal", prof: "Prof. Yvan Salazar" },
-      { id: "fisica", name: "Física", prof: "Prof. Adolfo Sierra" },
-      { id: "arte", name: "Arte", prof: "Prof. Roberto Cordova" },
-      { id: "economia", name: "Economía", prof: "Prof. Rebeca Sanchez" }
-    ]
-  },
-  {
-    day: "MARTES 15/12/2026",
-    courses: [
-      { id: "computacion", name: "Computación", prof: "Prof. Luis Medina" },
-      { id: "anatomia", name: "Anatomía", prof: "Prof. Tomas Pacheco" },
-      { id: "civica", name: "Cívica", prof: "Prof. Rebeca Sanchez" },
-      { id: "algebra", name: "Álgebra", prof: "Prof. Diana Flores" }
-    ]
-  },
-  {
-    day: "MIÉRCOLES 16/12/2026",
-    courses: [
-      { id: "aritmetica", name: "Aritmética", prof: "Prof. Jose Tipiana" },
-      { id: "plan_lector", name: "Plan Lector", prof: "Prof. Danny Barrenechea" },
-      { id: "quimica", name: "Química", prof: "Prof. Adolfo Chacón" }
-    ]
-  },
-  {
-    day: "JUEVES 17/12/2026",
-    courses: [
-      { id: "geometria", name: "Geometría", prof: "Prof. Alejandro Ratto" },
-      { id: "educ_fisica", name: "Educ. Física", prof: "Prof. Wilson Pereyra" },
-      { id: "valores", name: "Valores", prof: "Prof. Juan Siguas" }
-    ]
-  },
-  {
-    day: "VIERNES 18/12/2026",
-    courses: [
-      { id: "ingles", name: "Inglés", prof: "Prof. Julia Neyra" },
-      { id: "historia", name: "Historia", prof: "Prof. Brandon Morales" }
-    ]
-  }
-];
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-// Base de datos IndexedDB para memoria persistente de alta capacidad
-const DB_NAME = "CuadernosAlDiaDB_v1";
-const STORE_NAME = "paginas";
-let db = null;
-let currentCourse = null;
-let currentCoursePages = [];
-let activeZoomIndex = 0;
-
-function initDB() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, 1);
-    request.onupgradeneeded = (e) => {
-      const database = e.target.result;
-      if (!database.objectStoreNames.contains(STORE_NAME)) {
-        const store = database.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
-        store.createIndex("courseId", "courseId", { unique: false });
+    const SCHEDULE = [
+      {
+        day: "Jueves 10/12",
+        courses: [
+          { id: "algebra", name: "Álgebra", prof: "Prof. Jesús Torres" },
+          { id: "ingles", name: "Inglés", prof: "Miss Karla" }
+        ]
+      },
+      {
+        day: "Viernes 11/12",
+        courses: [
+          { id: "historia", name: "Historia", prof: "Prof. Carlos" },
+          { id: "biologia", name: "Biología", prof: "Miss Elena" }
+        ]
+      },
+      {
+        day: "Lunes 14/12",
+        courses: [
+          { id: "aritmetica", name: "Aritmética", prof: "Prof. Jesús Torres" },
+          { id: "literatura", name: "Literatura", prof: "Miss Sofía" }
+        ]
+      },
+      {
+        day: "Martes 15/12",
+        courses: [
+          { id: "geometria", name: "Geometría", prof: "Prof. Jesús Torres" },
+          { id: "quimica", name: "Química", prof: "Prof. Roberto" }
+        ]
+      },
+      {
+        day: "Miércoles 16/12",
+        courses: [
+          { id: "trigonometria", name: "Trigonometría", prof: "Prof. Jesús Torres" },
+          { id: "raz_verbal", name: "Raz. Verbal", prof: "Miss Sofía" }
+        ]
+      },
+      {
+        day: "Jueves 17/12",
+        courses: [
+          { id: "fisica", name: "Física", prof: "Prof. Roberto" },
+          { id: "geografia", name: "Geografía", prof: "Prof. Carlos" }
+        ]
+      },
+      {
+        day: "Viernes 18/12",
+        courses: [
+          { id: "raz_matematico", name: "Raz. Matemático", prof: "Prof. Jesús Torres" },
+          { id: "civica", name: "Cívica / DPCC", prof: "Prof. Carlos" }
+        ]
       }
-    };
-    request.onsuccess = (e) => {
-      db = e.target.result;
-      requestPersistentStorage();
-      resolve(db);
-    };
-    request.onerror = (e) => reject(e.target.error);
-  });
-}
+    ];
 
-// Solicita al navegador que nunca borre la memoria automáticamente
-async function requestPersistentStorage() {
-  if (navigator.storage && navigator.storage.persist) {
-    await navigator.storage.persist();
-  }
-  updateStorageStatus();
-}
+    let allPages = [];
+    let activeCourseId = null;
+    let lbIndex = 0;
 
-async function updateStorageStatus() {
-  const all = await getAllPagesFromDB();
-  const checkedCount = all.filter(p => p.checked).length;
-  let quotaText = "";
-  if (navigator.storage && navigator.storage.estimate) {
-    const est = await navigator.storage.estimate();
-    const usedMB = ((est.usage || 0) / (1024 * 1024)).toFixed(1);
-    quotaText = ` (${usedMB} MB guardados)`;
-  }
-  document.getElementById("storage-status").textContent =
-    `Memoria guardada: ${checkedCount}/${all.length} caras listas${quotaText}`;
-}
+    function setCloudStatus(state, text) {
+      const el = document.getElementById("cloudStatus");
+      const txt = document.getElementById("cloudStatusText");
+      el.className = "badge-cloud " + (state === "ok" ? "" : state);
+      txt.textContent = text;
+    }
 
-function getAllPagesFromDB() {
-  return new Promise((resolve) => {
-    const tx = db.transaction(STORE_NAME, "readonly");
-    const store = tx.objectStore(STORE_NAME);
-    const req = store.getAll();
-    req.onsuccess = () => resolve(req.result || []);
-  });
-}
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2800);
+    }
 
-function getPagesByCourse(courseId) {
-  return new Promise((resolve) => {
-    const tx = db.transaction(STORE_NAME, "readonly");
-    const store = tx.objectStore(STORE_NAME);
-    const idx = store.index("courseId");
-    const req = idx.getAll(courseId);
-    req.onsuccess = () => {
-      const list = req.result || [];
-      list.sort((a, b) => a.order - b.order);
-      resolve(list);
-    };
-  });
-}
+    // Escuchar cambios en tiempo real desde Firestore
+    const pagesCol = collection(db, "cuadernos_paginas");
+    const q = query(pagesCol, orderBy("createdAt", "asc"));
 
-function savePageToDB(pageObj) {
-  return new Promise((resolve) => {
-    const tx = db.transaction(STORE_NAME, "readwrite");
-    const store = tx.objectStore(STORE_NAME);
-    const req = store.put(pageObj);
-    req.onsuccess = () => resolve(req.result);
-  });
-}
-
-function deletePageFromDB(id) {
-  return new Promise((resolve) => {
-    const tx = db.transaction(STORE_NAME, "readwrite");
-    const store = tx.objectStore(STORE_NAME);
-    const req = store.delete(id);
-    req.onsuccess = () => resolve();
-  });
-}
-
-// Comprime ligeramente la imagen manteniendo alta nitidez para apuntes
-function compressImage(file) {
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const img = new Image();
-      img.onload = () => {
-        const MAX_DIM = 1800; // Alta resolución para hacer zoom y leer letras pequeñas
-        let width = img.width;
-        let height = img.height;
-        if (width > MAX_DIM || height > MAX_DIM) {
-          if (width > height) {
-            height = Math.round((height * MAX_DIM) / width);
-            width = MAX_DIM;
-          } else {
-            width = Math.round((width * MAX_DIM) / height);
-            height = MAX_DIM;
-          }
-        }
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL("image/jpeg", 0.85));
-      };
-      img.src = event.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-// Render pantalla principal
-async function renderHome() {
-  const allPages = await getAllPagesFromDB();
-  const container = document.getElementById("days-container");
-  container.innerHTML = "";
-
-  SCHEDULE.forEach(group => {
-    const dayCard = document.createElement("div");
-    dayCard.className = "day-card";
-
-    const dayTitle = document.createElement("div");
-    dayTitle.className = "day-title";
-    dayTitle.innerHTML = `📅 ${group.day}`;
-    dayCard.appendChild(dayTitle);
-
-    const list = document.createElement("div");
-    list.className = "course-list";
-
-    group.courses.forEach(course => {
-      const cPages = allPages.filter(p => p.courseId === course.id);
-      const total = cPages.length;
-      const done = cPages.filter(p => p.checked).length;
-      const isComplete = total > 0 && done === total;
-
-      const item = document.createElement("div");
-      item.className = `course-item ${isComplete ? "completed" : ""}`;
-      item.onclick = () => openCourse(course, group.day);
-
-      item.innerHTML = `
-        <div class="course-left">
-          <div class="course-status-box">${isComplete ? "✓" : ""}</div>
-          <div class="course-info">
-            <h3>${course.name}</h3>
-            <span>${course.prof}</span>
-          </div>
-        </div>
-        <div class="course-badge">${total === 0 ? "Sin fotos" : `${done}/${total} caras`}</div>
-      `;
-      list.appendChild(item);
+    onSnapshot(q, (snapshot) => {
+      allPages = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      setCloudStatus("ok", "Sincronizado en la nube");
+      updateGlobalStats();
+      renderHome();
+      if (activeCourseId) {
+        renderCoursePages();
+      }
+    }, (err) => {
+      console.error(err);
+      setCloudStatus("error", "Error de conexión (revisa reglas)");
+      showToast("Error al conectar con Firestore. Revisa las reglas.");
     });
 
-    dayCard.appendChild(list);
-    container.appendChild(dayCard);
-  });
+    function updateGlobalStats() {
+      const total = allPages.length;
+      const done = allPages.filter(p => p.checked).length;
+      document.getElementById("globalStats").textContent = `${done} / ${total} caras listas`;
+    }
 
-  updateStorageStatus();
-}
+    window.renderHome = function() {
+      const home = document.getElementById("homeView");
+      home.innerHTML = "";
 
-async function openCourse(course, dayStr) {
-  currentCourse = { ...course, day: dayStr };
-  document.getElementById("home-view").style.display = "none";
-  document.getElementById("course-view").style.display = "block";
-  document.getElementById("active-course-name").textContent = course.name;
-  document.getElementById("active-course-prof").textContent = `${course.prof} • ${dayStr}`;
-  await renderCoursePages();
-  window.scrollTo(0, 0);
-}
+      SCHEDULE.forEach(group => {
+        const dayDiv = document.createElement("div");
+        dayDiv.className = "day-group";
+        dayDiv.innerHTML = `<div class="day-header">📅 ${group.day}</div>`;
 
-function goHome() {
-  currentCourse = null;
-  document.getElementById("course-view").style.display = "none";
-  document.getElementById("home-view").style.display = "
+        const grid = document.createElement("div");
+        grid.className = "courses-grid";
+
+        group.courses.forEach(course => {
+          const cPages = allPages.filter(p => p.courseId === course.id);
+          const doneCount = cPages.filter(p => p.checked).length;
+          const totalCount = cPages.length;
+          const pct = totalCount === 0 ? 0 : Math.round((doneCount / totalCount) * 100);
+          const isComplete = totalCount > 0 && doneCount === totalCount;
+
+          const card = document.createElement("div");
+          card.className = "course-card";
+          card.onclick = () => openCourse(course.id);
+
+          card.innerHTML = `
+            <div class="course-top">
+              <div>
+                <div class="course-name">${course.name}</div>
+                <div class="course-prof">${course.prof}</div>
+              </div>
+              <span class="course-count ${isComplete ? 'done' : ''}">
+                ${doneCount}/${totalCount} caras
+              </span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${isComplete ? 'done' : ''}" style="width: ${pct}%"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        dayDiv.appendChild(grid);
+        home.appendChild(dayDiv);
+      });
+    };
+
+    window.openCourse = function(courseId) {
+      activeCourseId = courseId;
+      let found = null;
+      SCHEDULE.forEach(g => g.courses.forEach(c => { if (c.id === courseId) found = c; }));
+      if (!found) return;
+
+      document.getElementById("detailCourseName").textContent = found.name;
+      document.getElementById("detailCourseProf").textContent = found.prof;
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("courseView").classList.remove("hidden");
+      window.scrollTo(0, 0);
+      renderCoursePages();
+    };
+
+    window.goHome = function() {
+      activeCourseId = null;
+      document.getElementById("courseView").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+      renderHome();
+    };
+
+    // Comprimir imagen para guardarla directo en Firestore (< 450 KB, súper nítida para leer apuntes)
+    function compressImageToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const MAX_DIM = 1400;
+            let w = img.width;
+            let h = img.height;
+
+            if (w > h && w > MAX_DIM) {
+              h = Math.round((h * MAX_DIM) / w);
+              w = MAX_DIM;
+            } else if (h >= w && h > MAX_DIM) {
+              w = Math.round((w * MAX_DIM) / h);
+              h = MAX_DIM;
+            }
+
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+
+            let quality = 0.78;
+            let dataUrl = canvas.toDataURL("image/jpeg", quality);
+            while (dataUrl.length > 750000 && quality > 0.35) {
+              quality -= 0.1;
+              dataUrl = canvas.toDataURL("image/jpeg", quality);
+            }
+            resolve(dataUrl);
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handleFiles = async function(fileList) {
+      if (!fileList || !fileList.length || !activeCourseId) return;
+      const files = Array.from(fileList);
+      setCloudStatus("syncing", `Subiendo ${files.length} foto(s)...`);
+      showToast(`Procesando ${files.length} foto(s)...`);
+
+      try {
+        for (let i = 0; i < files.length; i++) {
+          const base64Img = await compressImageToBase64(files[i]);
+          const id = `${activeCourseId}_${Date.now()}_${i}`;
+          await setDoc(doc(db, "cuadernos_paginas", id), {
+            courseId: activeCourseId,
+            imageData: base64Img,
+            note: "",
+            checked: false,
+            createdAt: Date.now() + i
+          });
+        }
+        showToast("¡Foto(s) guardadas en la nube!");
+      } catch (err) {
+        console.error(err);
+        setCloudStatus("error", "Error al subir");
+        showToast("No se pudo subir la foto. Verifica tu internet o reglas de Firestore.");
+      } finally {
+        document.getElementById("cameraInput").value = "";
+        document.getElementById("galleryInput").value = "";
+      }
+    };
+
+    window.renderCoursePages = function() {
+      const container = document.getElementById("pagesContainer");
+      const hideChecked = document.getElementById("hideCheckedToggle").checked;
+      const coursePages = allPages.filter(p => p.courseId === activeCourseId);
+
+      if (coursePages.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size:1.05rem; font-weight:600; color:#fff; margin-bottom:6px;">Aún no hay fotos en este curso</p>
+            <p style="font-size:0.88rem;">Presiona <strong>📷 Tomar Foto</strong> o <strong>🖼️ Subir desde Galería</strong> para agregar la Cara 1.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const grid = document.createElement("div");
+      grid.className = "pages-grid";
+
+      coursePages.forEach((page, idx) => {
+        if (hideChecked && page.checked) return;
+
+        const caraNum = idx + 1;
+        const card = document.createElement("div");
+        card.className = `page-card ${page.checked ? 'checked' : ''}`;
+
+        card.innerHTML = `
+          <div class="page-img-wrap" onclick="openLightbox(${idx})">
+            <img src="${page.imageData}" alt="Cara ${caraNum}" loading="lazy" />
+            <span class="page-badge">Cara ${caraNum}</span>
+            ${page.checked ? '<span class="page-checked-overlay">✓ Copiada</span>' : ''}
+          </div>
+          <div class="page-body">
+            <input
+              type="text"
+              class="note-input"
+              placeholder="Tema o fecha (opcional)..."
+              value="${(page.note || '').replace(/"/g, '&quot;')}"
+              onchange="updateNote('${page.id}', this.value)"
+            />
+            <div class="page-footer">
+              <label class="check-label">
+                <input type="checkbox" ${page.checked ? 'checked' : ''} onchange="toggleCheck('${page.id}', this.checked)" />
+                <span>Ya la tengo</span>
+              </label>
+              <button class="btn btn-danger" onclick="deletePage('${page.id}', ${caraNum})">Borrar</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      container.innerHTML = "";
+      container.appendChild(grid);
+    };
+
+    window.toggleCheck = async function(pageId, checked) {
+      setCloudStatus("syncing", "Guardando...");
+      try {
+        await updateDoc(doc(db, "cuadernos_paginas", pageId), { checked });
+      } catch (e) {
+        showToast("Error al actualizar estado");
+      }
+    };
+
+    window.updateNote = async function(pageId, note) {
+      setCloudStatus("syncing", "Guardando nota...");
+      try {
+        await updateDoc(doc(db, "cuadernos_paginas", pageId), { note });
+        showToast("Nota guardada");
+      } catch (e) {
+        showToast("Error al guardar nota");
+      }
+    };
+
+    window.deletePage = async function(pageId, caraNum) {
+      if (!confirm(`¿Seguro que quieres borrar la Cara ${caraNum}?`)) return;
+      setCloudStatus("syncing", "Borrando...");
+      try {
+        await deleteDoc(doc(db, "cuadernos_paginas", pageId));
+        showToast(`Cara ${caraNum} eliminada`);
+      } catch (e) {
+        showToast("Error al borrar");
+      }
+    };
+
+    // --- VISOR CON ZOOM Y ARRASTRE ---
+    let scale = 1;
+    let posX = 0;
+    let posY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let initialPinchDist = 0;
+    let initialScale = 1;
+
+    const lbImg = document.getElementById("lbImg");
+    const lbStage = document.getElementById("lbStage");
+
+    function applyTransform() {
+      lbImg.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
+      document.getElementById("zoomLabel").textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    window.resetZoom = function() {
+      scale = 1;
+      posX = 0;
+      posY = 0;
+      applyTransform();
+    };
+
+    window.adjustZoom = function(delta) {
+      scale = Math.min(5, Math.max(1, scale + delta));
+      if (scale === 1) { posX = 0; posY = 0; }
+      applyTransform();
+    };
+
+    window.openLightbox = function(index) {
+      const coursePages = allPages.filter(p => p.courseId === activeCourseId);
+      if (!coursePages[index]) return;
+      lbIndex = index;
+      updateLightboxContent();
+      document.getElementById("lightbox").classList.remove("hidden");
+    };
+
+    function updateLightboxContent() {
+      const coursePages = allPages.filter(p => p.courseId === activeCourseId);
+      const page = coursePages[lbIndex];
+      if (!page) return;
+      resetZoom();
+      lbImg.src = page.imageData;
+      document.getElementById("lbTitle").textContent = `Cara ${lbIndex + 1} de ${coursePages.length}` + (page.note ? ` — ${page.note}` : "");
+      document.getElementById("lbCheck").checked = !!page.checked;
+      document.getElementById("lbPrev").disabled = lbIndex === 0;
+      document.getElementById("lbNext").disabled = lbIndex === coursePages.length - 1;
+    }
+
+    window.navLightbox = function(dir) {
+      const coursePages = allPages.filter(p => p.courseId === activeCourseId);
+      const next = lbIndex + dir;
+      if (next >= 0 && next < coursePages.length) {
+        lbIndex = next;
+        updateLightboxContent();
+      }
+    };
+
+    window.toggleLightboxCheck = function(checked) {
+      const coursePages = allPages.filter(p => p.courseId === activeCourseId);
+      const page = coursePages[lbIndex];
+      if (page) toggleCheck(page.id, checked);
+    };
+
+    window.closeLightbox = function() {
+      document.getElementById("lightbox").classList.add("hidden");
+      resetZoom();
+    };
+
+    lbStage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      adjustZoom(e.deltaY < 0 ? 0.35 : -0.35);
+    }, { passive: false });
+
+    lbStage.addEventListener("dblclick", () => {
+      if (scale > 1) resetZoom();
+      else { scale = 2.5; applyTransform(); }
+    });
+
+    lbStage.addEventListener("mousedown", (e) => {
+      if (scale <= 1) return;
+      isDragging = true;
+      startX = e.clientX - posX;
+      startY = e.clientY - posY;
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      posX = e.clientX - startX;
+      posY = e.clientY - startY;
+      applyTransform();
+    });
+
+    window.addEventListener("mouseup", () => { isDragging = false; });
+
+    lbStage.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) {
+        initialPinchDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        initialScale = scale;
+      } else if (e.touches.length === 1 && scale > 1) {
+        isDragging = true;
+        startX = e.touches[0].clientX - posX;
+        startY = e.touches[0].clientY - posY;
+      }
+    }, { passive: true });
+
+    lbStage.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        const dist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        scale = Math.min(5, Math.max(1, initialScale * (dist / initialPinchDist)));
+        if (scale === 1) { posX = 0; posY = 0; }
+        applyTransform();
+      } else if (e.touches.length === 1 && isDragging && scale > 1) {
+        e.preventDefault();
+        posX = e.touches[0].clientX - startX;
+        posY = e.touches[0].clientY - startY;
+        applyTransform();
+      }
+    }, { passive: false });
+
+    lbStage.addEventListener("touchend", () => { isDragging = false; });
+  </script>
+</body>
+</html>
