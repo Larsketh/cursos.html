@@ -134,16 +134,23 @@
 
     .page-img-wrap {
       position: relative; width: 100%; height: 220px; background: #07090d;
-      cursor: zoom-in; overflow: hidden;
+      cursor: zoom-in; overflow: hidden; display: flex; align-items: center; justify-content: center;
     }
     .page-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s; }
-    .page-img-wrap:hover img { transform: scale(1.03); }
     .page-badge {
       position: absolute; top: 8px; left: 8px;
       background: rgba(15, 23, 42, 0.88); color: #fff;
       padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.15); z-index: 2;
     }
+    .rotate-card-btn {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(15, 23, 42, 0.88); color: #fff;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 6px;
+      padding: 4px 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      z-index: 2; transition: background 0.15s;
+    }
+    .rotate-card-btn:hover { background: var(--accent); border-color: var(--accent); }
 
     .page-body { padding: 11px; display: flex; flex-direction: column; gap: 8px; }
     .page-note {
@@ -177,8 +184,8 @@
     }
     .modal-canvas:active { cursor: grabbing; }
     #zoomImg {
-      max-width: 95%; max-height: 82vh; transform-origin: center center;
-      transition: transform 0.08s ease-out; user-select: none; -webkit-user-drag: none;
+      max-width: 90%; max-height: 78vh; transform-origin: center center;
+      transition: transform 0.12s ease-out; user-select: none; -webkit-user-drag: none;
     }
     .modal-bottom {
       padding: 12px 18px; background: #111622; border-top: 1px solid var(--border);
@@ -246,7 +253,9 @@
 <div id="zoomModal">
   <div class="modal-top">
     <strong id="modalTitle">Cara 1</strong>
-    <div style="display:flex; gap:8px; align-items:center;">
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <button class="btn" onclick="rotateModal(-90)" title="Girar izquierda">↺ 90°</button>
+      <button class="btn" onclick="rotateModal(90)" title="Girar derecha">↻ 90°</button>
       <button class="btn" onclick="changeZoom(-0.5)">➖</button>
       <span id="zoomLevel" style="font-size:0.85rem; min-width:48px; text-align:center;">100%</span>
       <button class="btn" onclick="changeZoom(0.5)">➕</button>
@@ -450,12 +459,14 @@
 
     visible.forEach((p) => {
       const realIndex = pages.findIndex(item => item.docId === p.docId);
+      const rot = p.rotation || 0;
       const card = document.createElement("div");
       card.className = `page-card ${p.checked ? 'checked' : ''}`;
       card.innerHTML = `
         <div class="page-img-wrap" onclick="openModal(${realIndex})">
-          <img src="${p.imageData}" alt="Cara ${realIndex + 1}" loading="lazy">
+          <img src="${p.imageData}" alt="Cara ${realIndex + 1}" loading="lazy" style="transform: rotate(${rot}deg);">
           <span class="page-badge">Cara ${realIndex + 1}</span>
+          <button class="rotate-card-btn" title="Rotar 90°" onclick="event.stopPropagation(); rotatePage('${p.docId}', 90)">↻ Rotar</button>
         </div>
         <div class="page-body">
           <input class="page-note" type="text" placeholder="Tema o fecha (opcional)..." value="${p.note || ''}"
@@ -471,6 +482,16 @@
       `;
       container.appendChild(card);
     });
+  };
+
+  window.rotatePage = async function(docId, delta) {
+    const item = allPages.find(p => p.docId === docId);
+    if (!item) return;
+    const currentRot = item.rotation || 0;
+    const nextRot = (currentRot + delta + 360) % 360;
+    item.rotation = nextRot;
+    if (currentCourse) renderPages();
+    await updateDoc(doc(db, "cuadernos_5b", docId), { rotation: nextRot });
   };
 
   function compressImage(file, maxWidth = 1100, quality = 0.68) {
@@ -519,6 +540,7 @@
           imageData: compressed,
           note: "",
           checked: false,
+          rotation: 0,
           createdAt: Date.now()
         });
       }
@@ -544,13 +566,13 @@
     await deleteDoc(doc(db, "cuadernos_5b", docId));
   };
 
-  // Zoom & Pan Logic
-  let scale = 1, panX = 0, panY = 0, isDragging = false, startX = 0, startY = 0;
+  // Zoom, Pan & Rotation Logic
+  let scale = 1, panX = 0, panY = 0, currentRotation = 0, isDragging = false, startX = 0, startY = 0;
   const zoomImg = document.getElementById("zoomImg");
   const modalCanvas = document.getElementById("modalCanvas");
 
   function applyTransform() {
-    zoomImg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    zoomImg.style.transform = `translate(${panX}px, ${panY}px) rotate(${currentRotation}deg) scale(${scale})`;
     document.getElementById("zoomLevel").textContent = `${Math.round(scale * 100)}%`;
   }
 
@@ -565,6 +587,15 @@
     applyTransform();
   };
 
+  window.rotateModal = async function(delta) {
+    const pages = getCoursePages();
+    const item = pages[modalIndex];
+    if (!item) return;
+    currentRotation = (currentRotation + delta + 360) % 360;
+    applyTransform();
+    await rotatePage(item.docId, delta);
+  };
+
   window.openModal = function(idx) {
     const pages = getCoursePages();
     if (!pages[idx]) return;
@@ -573,6 +604,7 @@
     document.getElementById("modalTitle").textContent = `${currentCourse.name} — Cara ${idx + 1} de ${pages.length}`;
     zoomImg.src = item.imageData;
     document.getElementById("modalCheck").checked = !!item.checked;
+    currentRotation = item.rotation || 0;
     resetZoom();
     document.getElementById("zoomModal").style.display = "flex";
   };
