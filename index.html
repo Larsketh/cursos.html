@@ -1,18 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Cuadernos al Día - Quinto "B" (Nube)</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Cuadernos al Día - Quinto "B"</title>
   <style>
     :root {
       --bg: #0b0e14;
-      --surface: #131822;
-      --surface-hover: #1a2130;
-      --card: #161c28;
-      --border: #252e42;
-      --text: #e2e8f0;
-      --text-muted: #94a3b8;
+      --surface: #131823;
+      --surface-hover: #1c2434;
+      --border: #252f42;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --success: #10b981;
@@ -20,1019 +19,608 @@
       --warning: #f59e0b;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 50px;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
 
     header {
-      background: var(--surface);
+      background: rgba(19, 24, 35, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
+      padding: 14px 18px;
       position: sticky;
       top: 0;
       z-index: 50;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .header-title {
-      display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .header-title h1 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    .brand h1 { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .brand p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .status-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .sync-badge {
+      font-size: 0.78rem; padding: 5px 10px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.3);
+      display: flex; align-items: center; gap: 6px; font-weight: 600;
+    }
+    .sync-badge.offline {
+      background: rgba(245, 158, 11, 0.15); color: var(--warning); border-color: rgba(245, 158, 11, 0.3);
     }
 
-    .badge-cloud {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      font-weight: 600;
+    .container { max-width: 1050px; margin: 0 auto; padding: 18px; }
+
+    .day-group { margin-bottom: 24px; }
+    .day-title {
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent); font-weight: 700; margin-bottom: 10px;
+      padding-left: 8px; border-left: 3px solid var(--accent);
     }
 
-    .badge-cloud.syncing {
-      background: rgba(245, 158, 11, 0.15);
-      color: #fbbf24;
-      border-color: rgba(245, 158, 11, 0.35);
-    }
-
-    .badge-cloud.error {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-      border-color: rgba(239, 68, 68, 0.35);
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .stats-bar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .container {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 20px 16px;
-    }
-
-    .day-group {
-      margin-bottom: 26px;
-    }
-
-    .day-header {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 12px;
-      padding-left: 4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .courses-grid {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
     }
 
     .course-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 12px;
+      padding: 15px;
       cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+      transition: all 0.18s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .course-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      background: var(--surface-hover);
-    }
-
-    .course-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .course-name {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .course-prof {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .course-count {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 8px;
-      background: rgba(59, 130, 246, 0.15);
-      color: #60a5fa;
-      white-space: nowrap;
-    }
-
-    .course-count.done {
-      background: rgba(16, 185, 129, 0.18);
-      color: #34d399;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background: #0f131c;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.3s ease;
-    }
-
-    .progress-fill.done {
-      background: var(--success);
-    }
-
-    /* Vista detalle de curso */
-    .hidden {
-      display: none !important;
-    }
-
-    .detail-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-      background: var(--surface);
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: opacity 0.15s, transform 0.1s;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-secondary {
-      background: #222b3d;
-      color: var(--text);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #052e16;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.18);
-      color: #f87171;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-    }
-
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
       gap: 10px;
+    }
+    .course-card:hover { background: var(--surface-hover); border-color: var(--accent); transform: translateY(-2px); }
+    .course-name { font-size: 1.02rem; font-weight: 700; }
+    .course-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--muted); }
+    .pill {
+      padding: 3px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+      background: #1e293b; color: #cbd5e1;
+    }
+    .pill.done { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+
+    /* Detail View */
+    #detailView { display: none; }
+    .detail-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 9px 14px; border-radius: 9px; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.15s;
+    }
+    .btn:hover { background: var(--surface-hover); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.3); }
+
+    .actions-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      background: var(--surface); padding: 14px; border-radius: 12px; border: 1px solid var(--border);
       margin-bottom: 18px;
-      align-items: center;
     }
 
     .toggle-hide {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      cursor: pointer;
-      user-select: none;
+      margin-left: auto; display: flex; align-items: center; gap: 8px;
+      font-size: 0.85rem; color: var(--muted); cursor: pointer; user-select: none;
     }
 
     .pages-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
     }
 
     .page-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: opacity 0.2s, border-color 0.2s;
+      transition: 0.2s;
     }
-
-    .page-card.checked {
-      border-color: rgba(16, 185, 129, 0.5);
-      opacity: 0.65;
-    }
+    .page-card.checked { opacity: 0.55; border-color: var(--success); }
+    .page-card.checked .page-badge { background: var(--success); color: #052e16; }
 
     .page-img-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      background: #080a0f;
-      cursor: zoom-in;
-      overflow: hidden;
+      position: relative; width: 100%; height: 220px; background: #07090d;
+      cursor: zoom-in; overflow: hidden;
     }
-
-    .page-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .page-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s; }
+    .page-img-wrap:hover img { transform: scale(1.03); }
     .page-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(11, 14, 20, 0.85);
-      backdrop-filter: blur(4px);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 4px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.12);
+      position: absolute; top: 8px; left: 8px;
+      background: rgba(15, 23, 42, 0.88); color: #fff;
+      padding: 4px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.15);
     }
 
-    .page-checked-overlay {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: var(--success);
-      color: #052e16;
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 4px 9px;
-      border-radius: 8px;
+    .page-body { padding: 11px; display: flex; flex-direction: column; gap: 8px; }
+    .page-note {
+      width: 100%; background: #0d1119; border: 1px solid var(--border); color: var(--text);
+      padding: 6px 8px; border-radius: 6px; font-size: 0.8rem;
     }
-
-    .page-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .note-input {
-      width: 100%;
-      background: #0f131c;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 10px;
-      color: var(--text);
-      font-size: 0.84rem;
-    }
-
-    .note-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .page-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
+    .page-footer { display: flex; justify-content: space-between; align-items: center; }
     .check-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      user-select: none;
+      display: flex; align-items: center; gap: 7px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
     }
-
-    .check-label input[type="checkbox"] {
-      width: 19px;
-      height: 19px;
-      accent-color: var(--success);
-      cursor: pointer;
-    }
+    .check-label input { width: 17px; height: 17px; accent-color: var(--success); cursor: pointer; }
 
     .empty-state {
-      text-align: center;
-      padding: 50px 20px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
-      color: var(--text-muted);
+      text-align: center; padding: 50px 20px; color: var(--muted);
+      background: var(--surface); border-radius: 12px; border: 1px dashed var(--border);
     }
 
-    /* Modal Visor con Zoom */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 7, 11, 0.96);
-      z-index: 200;
-      display: flex;
-      flex-direction: column;
+    /* Zoom Modal */
+    #zoomModal {
+      display: none; position: fixed; inset: 0; background: rgba(5, 7, 11, 0.96);
+      z-index: 200; flex-direction: column;
+    }
+    .modal-top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 18px; background: #111622; border-bottom: 1px solid var(--border);
+      gap: 10px; flex-wrap: wrap;
+    }
+    .modal-canvas {
+      flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      position: relative; touch-action: none; cursor: grab;
+    }
+    .modal-canvas:active { cursor: grabbing; }
+    #zoomImg {
+      max-width: 95%; max-height: 82vh; transform-origin: center center;
+      transition: transform 0.08s ease-out; user-select: none; -webkit-user-drag: none;
+    }
+    .modal-bottom {
+      padding: 12px 18px; background: #111622; border-top: 1px solid var(--border);
+      display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;
     }
 
-    .lightbox-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(19, 24, 34, 0.9);
-      border-bottom: 1px solid var(--border);
-      z-index: 210;
-    }
-
-    .lightbox-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .lightbox-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .lightbox-stage {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: none;
-      cursor: grab;
-    }
-
-    .lightbox-stage:active {
-      cursor: grabbing;
-    }
-
-    .lightbox-stage img {
-      max-width: 95%;
-      max-height: 82vh;
-      object-fit: contain;
-      transform-origin: center center;
-      transition: transform 0.08s ease-out;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    .lightbox-bottom {
-      padding: 12px 16px;
-      background: rgba(19, 24, 34, 0.9);
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      z-index: 210;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1e293b;
-      color: #fff;
-      border: 1px solid var(--border);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      z-index: 300;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    #loaderToast {
+      position: fixed; bottom: 18px; right: 18px; background: var(--accent); color: #fff;
+      padding: 10px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4); display: none; z-index: 300;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="header-title">
-      <h1>📓 Cuadernos Quinto "B"</h1>
-      <span id="cloudStatus" class="badge-cloud syncing">
-        <span class="dot"></span>
-        <span id="cloudStatusText">Conectando...</span>
-      </span>
-    </div>
-    <div class="stats-bar">
-      <span id="globalStats">0 / 0 caras listas</span>
-    </div>
-  </header>
+<header>
+  <div class="brand">
+    <h1>📓 Cuadernos al Día — Quinto "B"</h1>
+    <p>Colegio Alexander von Humboldt • IV Bimestre (10 al 18 Dic 2026)</p>
+  </div>
+  <div class="status-bar">
+    <span id="globalCounter" class="pill">0 / 0 caras listas</span>
+    <span id="syncBadge" class="sync-badge">🟢 Conectando nube...</span>
+  </div>
+</header>
 
-  <main class="container">
-    <!-- VISTA PRINCIPAL: LISTA DE CURSOS -->
-    <section id="homeView"></section>
+<div class="container">
+  <!-- HOME VIEW -->
+  <div id="homeView"></div>
 
-    <!-- VISTA DETALLE: FOTOS DEL CURSO -->
-    <section id="courseView" class="hidden">
-      <div class="detail-header">
-        <div>
-          <button class="btn btn-secondary" onclick="goHome()">← Volver a cursos</button>
-        </div>
-        <div style="text-align: right;">
-          <h2 id="detailCourseName" style="font-size: 1.2rem;">Curso</h2>
-          <p id="detailCourseProf" style="font-size: 0.82rem; color: var(--text-muted);">Profesor</p>
-        </div>
+  <!-- COURSE DETAIL VIEW -->
+  <div id="detailView">
+    <div class="detail-header">
+      <div>
+        <button class="btn" onclick="goHome()">← Volver a Cursos</button>
       </div>
-
-      <div class="actions-row">
-        <label class="btn btn-primary" for="cameraInput">
-          📷 Tomar Foto (Siguiente Cara)
-        </label>
-        <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleFiles(this.files)" />
-
-        <label class="btn btn-secondary" for="galleryInput">
-          🖼️ Subir desde Galería
-        </label>
-        <input type="file" id="galleryInput" accept="image/*" multiple class="hidden" onchange="handleFiles(this.files)" />
-
-        <label class="toggle-hide">
-          <input type="checkbox" id="hideCheckedToggle" onchange="renderCoursePages()" />
-          Ocultar caras ya copiadas
-        </label>
-      </div>
-
-      <div id="pagesContainer"></div>
-    </section>
-  </main>
-
-  <!-- VISOR FULLSCREEN CON ZOOM -->
-  <div id="lightbox" class="lightbox hidden">
-    <div class="lightbox-top">
-      <div class="lightbox-title" id="lbTitle">Cara 1</div>
-      <div class="lightbox-controls">
-        <button class="btn btn-secondary" style="padding:6px 10px;" onclick="adjustZoom(-0.5)">−</button>
-        <span id="zoomLabel" style="font-size:0.82rem; min-width:44px; text-align:center;">100%</span>
-        <button class="btn btn-secondary" style="padding:6px 10px;" onclick="adjustZoom(0.5)">+</button>
-        <button class="btn btn-secondary" style="padding:6px 10px;" onclick="resetZoom()">1:1</button>
-        <button class="btn btn-danger" onclick="closeLightbox()">✕ Cerrar</button>
+      <div style="text-align: right;">
+        <h2 id="detailTitle" style="font-size: 1.3rem;">Curso</h2>
+        <span id="detailDate" style="font-size: 0.82rem; color: var(--muted);">Fecha examen</span>
       </div>
     </div>
 
-    <div class="lightbox-stage" id="lbStage">
-      <img id="lbImg" src="" alt="Vista previa" />
-    </div>
-
-    <div class="lightbox-bottom">
-      <button class="btn btn-secondary" id="lbPrev" onclick="navLightbox(-1)">← Anterior</button>
-      <label class="check-label" style="background:#1e293b; padding:8px 14px; border-radius:10px;">
-        <input type="checkbox" id="lbCheck" onchange="toggleLightboxCheck(this.checked)" />
-        <span>Ya la copié</span>
+    <div class="actions-bar">
+      <label class="btn btn-primary" style="cursor: pointer;">
+        📷 Tomar Foto (Siguiente Cara)
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleFiles(this.files)">
       </label>
-      <button class="btn btn-secondary" id="lbNext" onclick="navLightbox(1)">Siguiente →</button>
+
+      <label class="btn" style="cursor: pointer;">
+        🖼️ Subir de Galería
+        <input type="file" id="galleryInput" accept="image/*" multiple style="display:none" onchange="handleFiles(this.files)">
+      </label>
+
+      <label class="toggle-hide">
+        <input type="checkbox" id="hideCheckedToggle" onchange="renderPages()">
+        Ocultar ya copiadas
+      </label>
+    </div>
+
+    <div id="pagesContainer" class="pages-grid"></div>
+  </div>
+</div>
+
+<!-- ZOOM MODAL -->
+<div id="zoomModal">
+  <div class="modal-top">
+    <strong id="modalTitle">Cara 1</strong>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button class="btn" onclick="changeZoom(-0.5)">➖</button>
+      <span id="zoomLevel" style="font-size:0.85rem; min-width:48px; text-align:center;">100%</span>
+      <button class="btn" onclick="changeZoom(0.5)">➕</button>
+      <button class="btn" onclick="resetZoom()">Reset</button>
+      <button class="btn btn-danger" onclick="closeModal()">✕ Cerrar</button>
     </div>
   </div>
+  <div class="modal-canvas" id="modalCanvas">
+    <img id="zoomImg" src="" alt="Vista previa">
+  </div>
+  <div class="modal-bottom">
+    <button class="btn" onclick="navigateModal(-1)">◀ Anterior</button>
+    <label class="btn" style="border-color: var(--success);">
+      <input type="checkbox" id="modalCheck" onchange="toggleModalCheck()" style="width:16px; height:16px; accent-color:var(--success);">
+      Ya la tengo copiada
+    </label>
+    <button class="btn" onclick="navigateModal(1)">Siguiente ▶</button>
+  </div>
+</div>
 
-  <div id="toast" class="toast hidden"></div>
+<div id="loaderToast">Subiendo foto a la nube...</div>
 
-  <!-- Firebase SDKs (Solo Firestore, 100% Gratis sin tarjeta) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      updateDoc,
-      deleteDoc,
-      onSnapshot,
-      query,
-      orderBy
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, collection, doc, addDoc, updateDoc, deleteDoc,
+    onSnapshot, query, orderBy
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDMRjN-4LKgH0lrHVnh1zRP4qpbw_rK6k",
-      authDomain: "cuadernos-quinto.firebaseapp.com",
-      projectId: "cuadernos-quinto",
-      storageBucket: "cuadernos-quinto.firebasestorage.app",
-      messagingSenderId: "180659193303",
-      appId: "1:180659193303:web:2c646ed52f77d41429bf4e"
-    };
+  const firebaseConfig = {
+    apiKey: "AIzaSyD4P09-4L9K0HlrtWhhI2PPHgohw_rtksk",
+    authDomain: "cuadernos-quinto.firebaseapp.com",
+    projectId: "cuadernos-quinto",
+    storageBucket: "cuadernos-quinto.firebasestorage.app",
+    messagingSenderId: "160804914181",
+    appId: "1:160804914181:web:2c646ed52f77141429bf4c4"
+  };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    const SCHEDULE = [
-      {
-        day: "Jueves 10/12",
-        courses: [
-          { id: "algebra", name: "Álgebra", prof: "Prof. Jesús Torres" },
-          { id: "ingles", name: "Inglés", prof: "Miss Karla" }
-        ]
-      },
-      {
-        day: "Viernes 11/12",
-        courses: [
-          { id: "historia", name: "Historia", prof: "Prof. Carlos" },
-          { id: "biologia", name: "Biología", prof: "Miss Elena" }
-        ]
-      },
-      {
-        day: "Lunes 14/12",
-        courses: [
-          { id: "aritmetica", name: "Aritmética", prof: "Prof. Jesús Torres" },
-          { id: "literatura", name: "Literatura", prof: "Miss Sofía" }
-        ]
-      },
-      {
-        day: "Martes 15/12",
-        courses: [
-          { id: "geometria", name: "Geometría", prof: "Prof. Jesús Torres" },
-          { id: "quimica", name: "Química", prof: "Prof. Roberto" }
-        ]
-      },
-      {
-        day: "Miércoles 16/12",
-        courses: [
-          { id: "trigonometria", name: "Trigonometría", prof: "Prof. Jesús Torres" },
-          { id: "raz_verbal", name: "Raz. Verbal", prof: "Miss Sofía" }
-        ]
-      },
-      {
-        day: "Jueves 17/12",
-        courses: [
-          { id: "fisica", name: "Física", prof: "Prof. Roberto" },
-          { id: "geografia", name: "Geografía", prof: "Prof. Carlos" }
-        ]
-      },
-      {
-        day: "Viernes 18/12",
-        courses: [
-          { id: "raz_matematico", name: "Raz. Matemático", prof: "Prof. Jesús Torres" },
-          { id: "civica", name: "Cívica / DPCC", prof: "Prof. Carlos" }
-        ]
-      }
-    ];
-
-    let allPages = [];
-    let activeCourseId = null;
-    let lbIndex = 0;
-
-    function setCloudStatus(state, text) {
-      const el = document.getElementById("cloudStatus");
-      const txt = document.getElementById("cloudStatusText");
-      el.className = "badge-cloud " + (state === "ok" ? "" : state);
-      txt.textContent = text;
+  const SCHEDULE = [
+    {
+      day: "Jueves 10/12/2026",
+      courses: [
+        { id: "lenguaje", name: "Lenguaje" },
+        { id: "literatura", name: "Literatura" }
+      ]
+    },
+    {
+      day: "Viernes 11/12/2026",
+      courses: [
+        { id: "trigonometria", name: "Trigonometría" },
+        { id: "raz_matematico", name: "Raz. Matemático" },
+        { id: "musica", name: "Música" }
+      ]
+    },
+    {
+      day: "Lunes 14/12/2026",
+      courses: [
+        { id: "raz_verbal", name: "Raz. Verbal" },
+        { id: "fisica", name: "Física" },
+        { id: "arte", name: "Arte" },
+        { id: "economia", name: "Economía" }
+      ]
+    },
+    {
+      day: "Martes 15/12/2026",
+      courses: [
+        { id: "computacion", name: "Computación" },
+        { id: "anatomia", name: "Anatomía" },
+        { id: "civica", name: "Cívica" },
+        { id: "algebra", name: "Álgebra" }
+      ]
+    },
+    {
+      day: "Miércoles 16/12/2026",
+      courses: [
+        { id: "aritmetica", name: "Aritmética" },
+        { id: "plan_lector", name: "Plan Lector" },
+        { id: "quimica", name: "Química" }
+      ]
+    },
+    {
+      day: "Jueves 17/12/2026",
+      courses: [
+        { id: "geometria", name: "Geometría" },
+        { id: "educ_fisica", name: "Educ. Física" },
+        { id: "valores", name: "Valores" }
+      ]
+    },
+    {
+      day: "Viernes 18/12/2026",
+      courses: [
+        { id: "ingles", name: "Inglés" },
+        { id: "historia", name: "Historia" }
+      ]
     }
+  ];
 
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2800);
-    }
+  let allPages = [];
+  let currentCourse = null;
+  let modalIndex = 0;
 
-    // Escuchar cambios en tiempo real desde Firestore
-    const pagesCol = collection(db, "cuadernos_paginas");
-    const q = query(pagesCol, orderBy("createdAt", "asc"));
+  // Firebase Init
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const pagesCol = collection(db, "cuadernos_5b");
 
-    onSnapshot(q, (snapshot) => {
-      allPages = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-      setCloudStatus("ok", "Sincronizado en la nube");
-      updateGlobalStats();
-      renderHome();
-      if (activeCourseId) {
-        renderCoursePages();
-      }
-    }, (err) => {
-      console.error(err);
-      setCloudStatus("error", "Error de conexión (revisa reglas)");
-      showToast("Error al conectar con Firestore. Revisa las reglas.");
-    });
+  const syncBadge = document.getElementById("syncBadge");
 
-    function updateGlobalStats() {
-      const total = allPages.length;
-      const done = allPages.filter(p => p.checked).length;
-      document.getElementById("globalStats").textContent = `${done} / ${total} caras listas`;
-    }
+  onSnapshot(query(pagesCol, orderBy("order", "asc")), (snapshot) => {
+    allPages = snapshot.docs.map(d => ({ docId: d.id, ...d.data() }));
+    syncBadge.textContent = "🟢 Sincronizado en la nube";
+    syncBadge.classList.remove("offline");
+    updateGlobalStats();
+    renderHome();
+    if (currentCourse) renderPages();
+  }, (err) => {
+    console.error(err);
+    syncBadge.textContent = "🟠 Error de conexión (revisa reglas Firestore)";
+    syncBadge.classList.add("offline");
+  });
 
-    window.renderHome = function() {
-      const home = document.getElementById("homeView");
-      home.innerHTML = "";
+  function updateGlobalStats() {
+    const total = allPages.length;
+    const done = allPages.filter(p => p.checked).length;
+    document.getElementById("globalCounter").textContent = `${done} / ${total} caras listas`;
+  }
 
-      SCHEDULE.forEach(group => {
-        const dayDiv = document.createElement("div");
-        dayDiv.className = "day-group";
-        dayDiv.innerHTML = `<div class="day-header">📅 ${group.day}</div>`;
-
-        const grid = document.createElement("div");
-        grid.className = "courses-grid";
-
-        group.courses.forEach(course => {
-          const cPages = allPages.filter(p => p.courseId === course.id);
-          const doneCount = cPages.filter(p => p.checked).length;
-          const totalCount = cPages.length;
-          const pct = totalCount === 0 ? 0 : Math.round((doneCount / totalCount) * 100);
-          const isComplete = totalCount > 0 && doneCount === totalCount;
-
-          const card = document.createElement("div");
-          card.className = "course-card";
-          card.onclick = () => openCourse(course.id);
-
-          card.innerHTML = `
-            <div class="course-top">
-              <div>
-                <div class="course-name">${course.name}</div>
-                <div class="course-prof">${course.prof}</div>
-              </div>
-              <span class="course-count ${isComplete ? 'done' : ''}">
-                ${doneCount}/${totalCount} caras
-              </span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill ${isComplete ? 'done' : ''}" style="width: ${pct}%"></div>
-            </div>
-          `;
-          grid.appendChild(card);
-        });
-
-        dayDiv.appendChild(grid);
-        home.appendChild(dayDiv);
-      });
-    };
-
-    window.openCourse = function(courseId) {
-      activeCourseId = courseId;
-      let found = null;
-      SCHEDULE.forEach(g => g.courses.forEach(c => { if (c.id === courseId) found = c; }));
-      if (!found) return;
-
-      document.getElementById("detailCourseName").textContent = found.name;
-      document.getElementById("detailCourseProf").textContent = found.prof;
-      document.getElementById("homeView").classList.add("hidden");
-      document.getElementById("courseView").classList.remove("hidden");
-      window.scrollTo(0, 0);
-      renderCoursePages();
-    };
-
-    window.goHome = function() {
-      activeCourseId = null;
-      document.getElementById("courseView").classList.add("hidden");
-      document.getElementById("homeView").classList.remove("hidden");
-      renderHome();
-    };
-
-    // Comprimir imagen para guardarla directo en Firestore (< 450 KB, súper nítida para leer apuntes)
-    function compressImageToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement("canvas");
-            const MAX_DIM = 1400;
-            let w = img.width;
-            let h = img.height;
-
-            if (w > h && w > MAX_DIM) {
-              h = Math.round((h * MAX_DIM) / w);
-              w = MAX_DIM;
-            } else if (h >= w && h > MAX_DIM) {
-              w = Math.round((w * MAX_DIM) / h);
-              h = MAX_DIM;
-            }
-
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-
-            let quality = 0.78;
-            let dataUrl = canvas.toDataURL("image/jpeg", quality);
-            while (dataUrl.length > 750000 && quality > 0.35) {
-              quality -= 0.1;
-              dataUrl = canvas.toDataURL("image/jpeg", quality);
-            }
-            resolve(dataUrl);
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    window.handleFiles = async function(fileList) {
-      if (!fileList || !fileList.length || !activeCourseId) return;
-      const files = Array.from(fileList);
-      setCloudStatus("syncing", `Subiendo ${files.length} foto(s)...`);
-      showToast(`Procesando ${files.length} foto(s)...`);
-
-      try {
-        for (let i = 0; i < files.length; i++) {
-          const base64Img = await compressImageToBase64(files[i]);
-          const id = `${activeCourseId}_${Date.now()}_${i}`;
-          await setDoc(doc(db, "cuadernos_paginas", id), {
-            courseId: activeCourseId,
-            imageData: base64Img,
-            note: "",
-            checked: false,
-            createdAt: Date.now() + i
-          });
-        }
-        showToast("¡Foto(s) guardadas en la nube!");
-      } catch (err) {
-        console.error(err);
-        setCloudStatus("error", "Error al subir");
-        showToast("No se pudo subir la foto. Verifica tu internet o reglas de Firestore.");
-      } finally {
-        document.getElementById("cameraInput").value = "";
-        document.getElementById("galleryInput").value = "";
-      }
-    };
-
-    window.renderCoursePages = function() {
-      const container = document.getElementById("pagesContainer");
-      const hideChecked = document.getElementById("hideCheckedToggle").checked;
-      const coursePages = allPages.filter(p => p.courseId === activeCourseId);
-
-      if (coursePages.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <p style="font-size:1.05rem; font-weight:600; color:#fff; margin-bottom:6px;">Aún no hay fotos en este curso</p>
-            <p style="font-size:0.88rem;">Presiona <strong>📷 Tomar Foto</strong> o <strong>🖼️ Subir desde Galería</strong> para agregar la Cara 1.</p>
-          </div>
-        `;
-        return;
-      }
-
+  function renderHome() {
+    const home = document.getElementById("homeView");
+    home.innerHTML = "";
+    SCHEDULE.forEach(group => {
+      const section = document.createElement("div");
+      section.className = "day-group";
+      section.innerHTML = `<div class="day-title">${group.day}</div>`;
       const grid = document.createElement("div");
-      grid.className = "pages-grid";
+      grid.className = "grid";
 
-      coursePages.forEach((page, idx) => {
-        if (hideChecked && page.checked) return;
+      group.courses.forEach(course => {
+        const cPages = allPages.filter(p => p.courseId === course.id);
+        const cDone = cPages.filter(p => p.checked).length;
+        const isComplete = cPages.length > 0 && cDone === cPages.length;
 
-        const caraNum = idx + 1;
         const card = document.createElement("div");
-        card.className = `page-card ${page.checked ? 'checked' : ''}`;
-
+        card.className = "course-card";
+        card.onclick = () => openCourse(course, group.day);
         card.innerHTML = `
-          <div class="page-img-wrap" onclick="openLightbox(${idx})">
-            <img src="${page.imageData}" alt="Cara ${caraNum}" loading="lazy" />
-            <span class="page-badge">Cara ${caraNum}</span>
-            ${page.checked ? '<span class="page-checked-overlay">✓ Copiada</span>' : ''}
-          </div>
-          <div class="page-body">
-            <input
-              type="text"
-              class="note-input"
-              placeholder="Tema o fecha (opcional)..."
-              value="${(page.note || '').replace(/"/g, '&quot;')}"
-              onchange="updateNote('${page.id}', this.value)"
-            />
-            <div class="page-footer">
-              <label class="check-label">
-                <input type="checkbox" ${page.checked ? 'checked' : ''} onchange="toggleCheck('${page.id}', this.checked)" />
-                <span>Ya la tengo</span>
-              </label>
-              <button class="btn btn-danger" onclick="deletePage('${page.id}', ${caraNum})">Borrar</button>
-            </div>
+          <div class="course-name">${course.name}</div>
+          <div class="course-meta">
+            <span>${cPages.length === 0 ? "Sin fotos aún" : `${cDone} de ${cPages.length} listas`}</span>
+            <span class="pill ${isComplete ? 'done' : ''}">${isComplete ? '✓ Al día' : cPages.length + ' caras'}</span>
           </div>
         `;
         grid.appendChild(card);
       });
 
-      container.innerHTML = "";
-      container.appendChild(grid);
-    };
+      section.appendChild(grid);
+      home.appendChild(section);
+    });
+  }
 
-    window.toggleCheck = async function(pageId, checked) {
-      setCloudStatus("syncing", "Guardando...");
-      try {
-        await updateDoc(doc(db, "cuadernos_paginas", pageId), { checked });
-      } catch (e) {
-        showToast("Error al actualizar estado");
-      }
-    };
+  window.openCourse = function(course, dayLabel) {
+    currentCourse = { ...course, day: dayLabel };
+    document.getElementById("homeView").style.display = "none";
+    document.getElementById("detailView").style.display = "block";
+    document.getElementById("detailTitle").textContent = course.name;
+    document.getElementById("detailDate").textContent = `Examen: ${dayLabel}`;
+    renderPages();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
-    window.updateNote = async function(pageId, note) {
-      setCloudStatus("syncing", "Guardando nota...");
-      try {
-        await updateDoc(doc(db, "cuadernos_paginas", pageId), { note });
-        showToast("Nota guardada");
-      } catch (e) {
-        showToast("Error al guardar nota");
-      }
-    };
+  window.goHome = function() {
+    currentCourse = null;
+    document.getElementById("detailView").style.display = "none";
+    document.getElementById("homeView").style.display = "block";
+    renderHome();
+  };
 
-    window.deletePage = async function(pageId, caraNum) {
-      if (!confirm(`¿Seguro que quieres borrar la Cara ${caraNum}?`)) return;
-      setCloudStatus("syncing", "Borrando...");
-      try {
-        await deleteDoc(doc(db, "cuadernos_paginas", pageId));
-        showToast(`Cara ${caraNum} eliminada`);
-      } catch (e) {
-        showToast("Error al borrar");
-      }
-    };
+  function getCoursePages() {
+    if (!currentCourse) return [];
+    return allPages
+      .filter(p => p.courseId === currentCourse.id)
+      .sort((a, b) => a.order - b.order);
+  }
 
-    // --- VISOR CON ZOOM Y ARRASTRE ---
-    let scale = 1;
-    let posX = 0;
-    let posY = 0;
-    let isDragging = false;
-    let startX = 0;
-    let startY = 0;
-    let initialPinchDist = 0;
-    let initialScale = 1;
+  window.renderPages = function() {
+    const container = document.getElementById("pagesContainer");
+    const hideChecked = document.getElementById("hideCheckedToggle").checked;
+    const pages = getCoursePages();
 
-    const lbImg = document.getElementById("lbImg");
-    const lbStage = document.getElementById("lbStage");
+    container.innerHTML = "";
+    const visible = hideChecked ? pages.filter(p => !p.checked) : pages;
 
-    function applyTransform() {
-      lbImg.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
-      document.getElementById("zoomLabel").textContent = `${Math.round(scale * 100)}%`;
+    if (visible.length === 0) {
+      container.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
+        ${pages.length === 0
+          ? "Aún no has tomado fotos en este curso.<br>Usa <b>📷 Tomar Foto</b> para empezar por la Cara 1."
+          : "¡Todas las caras de este curso están marcadas como copiadas! 🎉"}
+      </div>`;
+      return;
     }
 
-    window.resetZoom = function() {
-      scale = 1;
-      posX = 0;
-      posY = 0;
-      applyTransform();
-    };
+    visible.forEach((p) => {
+      const realIndex = pages.findIndex(item => item.docId === p.docId);
+      const card = document.createElement("div");
+      card.className = `page-card ${p.checked ? 'checked' : ''}`;
+      card.innerHTML = `
+        <div class="page-img-wrap" onclick="openModal(${realIndex})">
+          <img src="${p.imageData}" alt="Cara ${realIndex + 1}" loading="lazy">
+          <span class="page-badge">Cara ${realIndex + 1}</span>
+        </div>
+        <div class="page-body">
+          <input class="page-note" type="text" placeholder="Tema o fecha (opcional)..." value="${p.note || ''}"
+            onchange="updateNote('${p.docId}', this.value)">
+          <div class="page-footer">
+            <label class="check-label">
+              <input type="checkbox" ${p.checked ? 'checked' : ''} onchange="toggleCheck('${p.docId}', this.checked)">
+              ${p.checked ? 'Copiada' : 'Marcar lista'}
+            </label>
+            <button class="btn btn-danger" style="padding:4px 8px; font-size:0.75rem;" onclick="deletePage('${p.docId}')">🗑️</button>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  };
 
-    window.adjustZoom = function(delta) {
-      scale = Math.min(5, Math.max(1, scale + delta));
-      if (scale === 1) { posX = 0; posY = 0; }
-      applyTransform();
-    };
+  function compressImage(file, maxWidth = 1100, quality = 0.68) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
 
-    window.openLightbox = function(index) {
-      const coursePages = allPages.filter(p => p.courseId === activeCourseId);
-      if (!coursePages[index]) return;
-      lbIndex = index;
-      updateLightboxContent();
-      document.getElementById("lightbox").classList.remove("hidden");
-    };
+  window.handleFiles = async function(fileList) {
+    if (!fileList || fileList.length === 0 || !currentCourse) return;
+    const toast = document.getElementById("loaderToast");
+    toast.style.display = "block";
 
-    function updateLightboxContent() {
-      const coursePages = allPages.filter(p => p.courseId === activeCourseId);
-      const page = coursePages[lbIndex];
-      if (!page) return;
-      resetZoom();
-      lbImg.src = page.imageData;
-      document.getElementById("lbTitle").textContent = `Cara ${lbIndex + 1} de ${coursePages.length}` + (page.note ? ` — ${page.note}` : "");
-      document.getElementById("lbCheck").checked = !!page.checked;
-      document.getElementById("lbPrev").disabled = lbIndex === 0;
-      document.getElementById("lbNext").disabled = lbIndex === coursePages.length - 1;
+    const files = Array.from(fileList);
+    const existing = getCoursePages();
+    let nextOrder = existing.length > 0 ? Math.max(...existing.map(x => x.order)) + 1 : 1;
+
+    try {
+      for (let i = 0; i < files.length; i++) {
+        toast.textContent = `Subiendo foto ${i + 1} de ${files.length}...`;
+        const compressed = await compressImage(files[i]);
+        await addDoc(pagesCol, {
+          courseId: currentCourse.id,
+          order: nextOrder++,
+          imageData: compressed,
+          note: "",
+          checked: false,
+          createdAt: Date.now()
+        });
+      }
+    } catch (err) {
+      alert("Error al subir foto: " + err.message);
+    } finally {
+      toast.style.display = "none";
+      document.getElementById("cameraInput").value = "";
+      document.getElementById("galleryInput").value = "";
     }
+  };
 
-    window.navLightbox = function(dir) {
-      const coursePages = allPages.filter(p => p.courseId === activeCourseId);
-      const next = lbIndex + dir;
-      if (next >= 0 && next < coursePages.length) {
-        lbIndex = next;
-        updateLightboxContent();
-      }
-    };
+  window.toggleCheck = async function(docId, state) {
+    await updateDoc(doc(db, "cuadernos_5b", docId), { checked: state });
+  };
 
-    window.toggleLightboxCheck = function(checked) {
-      const coursePages = allPages.filter(p => p.courseId === activeCourseId);
-      const page = coursePages[lbIndex];
-      if (page) toggleCheck(page.id, checked);
-    };
+  window.updateNote = async function(docId, text) {
+    await updateDoc(doc(db, "cuadernos_5b", docId), { note: text });
+  };
 
-    window.closeLightbox = function() {
-      document.getElementById("lightbox").classList.add("hidden");
-      resetZoom();
-    };
+  window.deletePage = async function(docId) {
+    if (!confirm("¿Eliminar esta foto de la nube?")) return;
+    await deleteDoc(doc(db, "cuadernos_5b", docId));
+  };
 
-    lbStage.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      adjustZoom(e.deltaY < 0 ? 0.35 : -0.35);
-    }, { passive: false });
+  // Zoom & Pan Logic
+  let scale = 1, panX = 0, panY = 0, isDragging = false, startX = 0, startY = 0;
+  const zoomImg = document.getElementById("zoomImg");
+  const modalCanvas = document.getElementById("modalCanvas");
 
-    lbStage.addEventListener("dblclick", () => {
-      if (scale > 1) resetZoom();
-      else { scale = 2.5; applyTransform(); }
-    });
+  function applyTransform() {
+    zoomImg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    document.getElementById("zoomLevel").textContent = `${Math.round(scale * 100)}%`;
+  }
 
-    lbStage.addEventListener("mousedown", (e) => {
-      if (scale <= 1) return;
-      isDragging = true;
-      startX = e.clientX - posX;
-      startY = e.clientY - posY;
-    });
+  window.resetZoom = function() {
+    scale = 1; panX = 0; panY = 0;
+    applyTransform();
+  };
 
-    window.addEventListener("mousemove", (e) => {
-      if (!isDragging) return;
-      posX = e.clientX - startX;
-      posY = e.clientY - startY;
-      applyTransform();
-    });
+  window.changeZoom = function(delta) {
+    scale = Math.min(5, Math.max(1, scale + delta));
+    if (scale === 1) { panX = 0; panY = 0; }
+    applyTransform();
+  };
 
-    window.addEventListener("mouseup", () => { isDragging = false; });
+  window.openModal = function(idx) {
+    const pages = getCoursePages();
+    if (!pages[idx]) return;
+    modalIndex = idx;
+    const item = pages[idx];
+    document.getElementById("modalTitle").textContent = `${currentCourse.name} — Cara ${idx + 1} de ${pages.length}`;
+    zoomImg.src = item.imageData;
+    document.getElementById("modalCheck").checked = !!item.checked;
+    resetZoom();
+    document.getElementById("zoomModal").style.display = "flex";
+  };
 
-    lbStage.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 2) {
-        initialPinchDist = Math.hypot(
-          e.touches[0].clientX - e.touches[1].clientX,
-          e.touches[0].clientY - e.touches[1].clientY
-        );
-        initialScale = scale;
-      } else if (e.touches.length === 1 && scale > 1) {
-        isDragging = true;
-        startX = e.touches[0].clientX - posX;
-        startY = e.touches[0].clientY - posY;
-      }
-    }, { passive: true });
+  window.closeModal = function() {
+    document.getElementById("zoomModal").style.display = "none";
+  };
 
-    lbStage.addEventListener("touchmove", (e) => {
-      if (e.touches.length === 2) {
-        e.preventDefault();
-        const dist = Math.hypot(
-          e.touches[0].clientX - e.touches[1].clientX,
-          e.touches[0].clientY - e.touches[1].clientY
-        );
-        scale = Math.min(5, Math.max(1, initialScale * (dist / initialPinchDist)));
-        if (scale === 1) { posX = 0; posY = 0; }
-        applyTransform();
-      } else if (e.touches.length === 1 && isDragging && scale > 1) {
-        e.preventDefault();
-        posX = e.touches[0].clientX - startX;
-        posY = e.touches[0].clientY - startY;
-        applyTransform();
-      }
-    }, { passive: false });
+  window.navigateModal = function(dir) {
+    const pages = getCoursePages();
+    if (pages.length === 0) return;
+    modalIndex = (modalIndex + dir + pages.length) % pages.length;
+    openModal(modalIndex);
+  };
 
-    lbStage.addEventListener("touchend", () => { isDragging = false; });
-  </script>
+  window.toggleModalCheck = async function() {
+    const pages = getCoursePages();
+    const item = pages[modalIndex];
+    if (!item) return;
+    const checked = document.getElementById("modalCheck").checked;
+    await toggleCheck(item.docId, checked);
+  };
+
+  modalCanvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    changeZoom(e.deltaY < 0 ? 0.35 : -0.35);
+  }, { passive: false });
+
+  modalCanvas.addEventListener("mousedown", (e) => {
+    if (scale <= 1) return;
+    isDragging = true;
+    startX = e.clientX - panX;
+    startY = e.clientY - panY;
+  });
+
+  window.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    panX = e.clientX - startX;
+    panY = e.clientY - startY;
+    applyTransform();
+  });
+
+  window.addEventListener("mouseup", () => { isDragging = false; });
+
+  modalCanvas.addEventListener("dblclick", () => {
+    if (scale > 1) resetZoom();
+    else { scale = 2.5; applyTransform(); }
+  });
+</script>
 </body>
 </html>
